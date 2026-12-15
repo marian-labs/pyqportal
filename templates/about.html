@@ -6,148 +6,31 @@
     <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg') }}">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About - PYQ Portal</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
-        rel="stylesheet">
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=2">
-    <link rel="stylesheet" href="{{ url_for('static', filename='style-combined.css') }}?v=2">
+    <title>About — PYQ Portal | Marian College</title>
+    <meta name="description" content="Learn about PYQ Portal by Marian College Students Council (MCSC) — built to give students fast, organized access to previous year question papers and AI-powered exam preparation.">
+    <link rel="canonical" href="{{ request.base_url }}">
+    <meta property="og:title" content="About — PYQ Portal | Marian College">
+    <meta property="og:description" content="Built by Marian College students to make previous year question papers accessible, searchable, and easy to study.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="{{ request.base_url }}">
+    <meta property="og:image" content="{{ url_for('static', filename='images/brand/og-preview.jpg', _external=True) }}">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="PYQ Portal — Marian College Previous Year Question Papers">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="{{ url_for('static', filename='images/brand/og-preview.jpg', _external=True) }}">
+    {% include 'partials/_fonts.html' %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}?v={{ asset_v }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style-combined.css') }}?v={{ asset_v }}">
 </head>
 
 <body>
 
-    <!-- ==================== HEADER ==================== -->
-    <!-- ==================== HEADER ==================== -->
-    <header class="main-header">
-        <div class="container-fluid">
-            <div class="unified-header">
-                <!-- Left: College Branding -->
-                <a href="{{ url_for('home') }}" class="college-brand" style="text-decoration:none;">
-                    <img src="{{ url_for('static', filename='mcsc_logo.webp') }}"
-                        alt="MCSC Marian College Students Council" class="college-logo">
-                </a>
+    {% with active_page='about' %}
+    {% include 'partials/_navbar.html' %}
+    {% endwith %}
 
-                <!-- Center: Portal Branding -->
-                <a href="{{ url_for('home') }}" class="portal-brand" style="text-decoration:none;">
-                    <div class="portal-logo">
-                        <svg width="36" height="36" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <defs>
-                                <linearGradient id="lgMark" x1="0" y1="0" x2="40" y2="40"
-                                    gradientUnits="userSpaceOnUse">
-                                    <stop offset="0%" stop-color="#3B82F6" />
-                                    <stop offset="100%" stop-color="#8B5CF6" />
-                                </linearGradient>
-                            </defs>
-                            <path d="M20 10 C14 10 8 12 8 14 L8 30 C8 30 14 28 20 30 Z" fill="url(#lgMark)"
-                                opacity="0.9" />
-                            <path d="M20 10 C26 10 32 12 32 14 L32 30 C32 30 26 28 20 30 Z" fill="url(#lgMark)"
-                                opacity="0.6" />
-                            <line x1="20" y1="10" x2="20" y2="30" stroke="white" stroke-width="1.5"
-                                stroke-linecap="round" opacity="0.8" />
-                            <circle cx="32" cy="10" r="3" fill="#F59E0B" />
-                            <path
-                                d="M32 8.2 L32.5 9.5 L34 9.5 L32.8 10.4 L33.2 11.8 L32 11 L30.8 11.8 L31.2 10.4 L30 9.5 L31.5 9.5 Z"
-                                fill="white" opacity="0.9" />
-                        </svg>
-                    </div>
-                    <div class="portal-text">
-                        <h1 class="portal-title">PYQ Portal</h1>
-                        <p class="portal-subtitle">Previous Year Question Papers</p>
-                    </div>
-                </a>
-
-                <!-- Right: Navigation & Actions -->
-                <div class="header-actions">
-                    <nav class="main-nav">
-                        <ul class="nav-list">
-                            <li><a href="{{ url_for('home') }}" class="nav-link">Home</a></li>
-                            <li><a href="{{ url_for('view_papers') }}" class="nav-link">Browse</a></li>
-                            <li><a href="{{ url_for('user_upload') }}" class="nav-link">Upload Paper</a></li>
-                            {% if session.get('role') == 'admin' %}
-                            <li><a href="{{ url_for('upload_page') }}" class="nav-link">Upload</a></li>
-                            {% endif %}
-                            <li><a href="{{ url_for('about') }}" class="nav-link active">About</a></li>
-                        </ul>
-                    </nav>
-                    <div class="header-user">
-                        <button class="icon-btn" onclick="openPopup('help')" title="Help">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                stroke-width="2">
-                                <circle cx="12" cy="12" r="10"></circle>
-                                <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
-                                <line x1="12" y1="17" x2="12.01" y2="17"></line>
-                            </svg>
-                        </button>
-
-                        {% if session.get('user_id') %}
-                        <div class="user-menu desktop-only">
-                            {% if session.get('role') == 'admin' %}
-                            <a href="{{ url_for('admin_panel') }}" target="_blank" rel="noopener noreferrer" class="user-name" style="text-decoration:none; color:#ffffff;" title="Open Admin Panel in new tab">{{ session.name or session.email }}</a>
-                            {% else %}
-                            <span class="user-name">{{ session.name or session.email }}</span>
-                            {% endif %}
-                            <a href="{{ url_for('logout') }}" class="btn-logout" title="Logout" aria-label="Logout">
-                                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
-                                    <polyline points="16 17 21 12 16 7"></polyline>
-                                    <line x1="21" y1="12" x2="9" y2="12"></line>
-                                </svg>
-                            </a>
-                        </div>
-                        {% else %}
-                        <a href="{{ url_for('login_google') }}" class="btn-login desktop-only">Login</a>
-                        {% endif %}
-                    </div>
-                </div>
-
-                <!-- Mobile Menu Toggle -->
-                <button class="mobile-menu-toggle" id="mobileMenuToggle">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </button>
-            </div>
-
-            <!-- Mobile Navigation -->
-            <div class="mobile-nav" id="mobileNav">
-                <nav>
-                    <a href="{{ url_for('home') }}" class="mobile-nav-link">Home</a>
-                    <a href="{{ url_for('view_papers') }}" class="mobile-nav-link">Browse Papers</a>
-                    <a href="{{ url_for('user_upload') }}" class="mobile-nav-link">Upload Paper</a>
-                    {% if session.get('role') == 'admin' %}
-                    <a href="{{ url_for('upload_page') }}" class="mobile-nav-link">Upload</a>
-                    {% endif %}
-                    <a href="{{ url_for('about') }}" class="mobile-nav-link active">About</a>
-                    <hr class="mobile-nav-divider">
-                    <button class="mobile-nav-link" onclick="openPopup('help')">Help</button>
-                    {% if session.get('user_id') %}
-                    <hr class="mobile-nav-divider">
-                    <div class="mobile-user-row">
-                        {% if session.get('role') == 'admin' %}
-                        <a href="{{ url_for('admin_panel') }}" target="_blank" rel="noopener noreferrer" class="mobile-nav-user" style="text-decoration:none; color:#ffffff;" title="Open Admin Panel in new tab">{{ session.name or session.email }}</a>
-                        {% else %}
-                        <span class="mobile-nav-user">{{ session.name or session.email }}</span>
-                        {% endif %}
-                        <a href="{{ url_for('logout') }}" class="mobile-logout-btn" title="Logout" aria-label="Logout">
-                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
-                                <polyline points="16 17 21 12 16 7"></polyline>
-                                <line x1="21" y1="12" x2="9" y2="12"></line>
-                            </svg>
-                        </a>
-                    </div>
-                    {% else %}
-                    <hr class="mobile-nav-divider">
-                    <a href="{{ url_for('login_google') }}" class="mobile-nav-link mobile-nav-login">Login</a>
-                    {% endif %}
-                </nav>
-            </div>
-        </div>
-    </header>
-
-    <!-- ==================== PAGE HEADER ==================== -->
     <section class="page-header">
         <div class="container">
             <div class="breadcrumb">
@@ -160,14 +43,13 @@
         </div>
     </section>
 
-    <!-- ==================== ABOUT HERO ==================== -->
     <section class="about-hero">
         <div class="hero-bg-lines">
             <span></span><span></span><span></span><span></span><span></span>
         </div>
         <div class="about-hero-content">
             <div class="about-hero-badge">
-                Marian College Students Council
+                Marian College Students Council <span style="white-space: nowrap;">2026 - 27</span>
             </div>
             <h2 class="about-hero-title">
                 Built by students,<br>
@@ -180,7 +62,6 @@
         </div>
     </section>
 
-    <!-- ==================== MISSION ==================== -->
     <section class="mission-section">
         <div class="container">
             <div class="mission-inner">
@@ -199,96 +80,177 @@
         </div>
     </section>
 
-    <!-- ==================== TEAM ==================== -->
     <section class="team-section">
         <div class="container">
             <div class="team-intro">
-                <div>
-                    <span class="about-section-tag reveal">02 — The Team</span>
-                    <h2 class="section-title reveal" style="margin-top: 0.75rem;">Meet the<br>Developers</h2>
-                </div>
-                <p class="team-intro-text reveal-right">
-                    Two developers. One shared goal. A portal that makes every student's academic journey a little
-                    easier.
+                <span class="about-section-tag reveal">02 — The Team</span>
+                <h2 class="section-title reveal" style="margin-top: 0.75rem; margin-bottom: 0;">Meet the Creators</h2>
+                <p class="team-intro-text reveal">
+                    Two creators. One shared goal. Bringing organized exam preparation to every department at Marian College.
                 </p>
             </div>
 
-            <div class="dev-cards">
+            <div class="dev-coverflow-stage reveal" id="devCoverflowStage" tabindex="0" role="group" aria-roledescription="carousel" aria-label="Creators">
+                <div class="dev-cards" id="devCoverflowTrack">
 
-                <div class="dev-card reveal-left">
-                    <div class="blob"></div>
-                    <span class="dev-index">01 / Developer</span>
-                    <a href="https://www.linkedin.com/in/muhammed-sinan-m/" target="_blank" class="dev-linkedin-btn"
-                        title="LinkedIn">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                            <path
-                                d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
-                        </svg>
-                    </a>
-                    <div class="dev-avatar">
-                        <img src="{{ url_for('static', filename='sinan.jpg') }}" alt="Muhammed Sinan M">
+                    <div class="dev-card" data-dev-index="0">
+                        <div class="blob"></div>
+                        <span class="dev-index">01 / Developer</span>
+                        <div class="dev-social-links">
+                            <a href="https://www.instagram.com/sinan____m/" target="_blank" rel="noopener noreferrer" class="dev-instagram-btn"
+                                title="Instagram" aria-label="Muhammed Sinan M on Instagram">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zm0 10.162a3.999 3.999 0 1 1 0-7.998 3.999 3.999 0 0 1 0 7.998zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z" />
+                                </svg>
+                            </a>
+                            <a href="https://www.linkedin.com/in/muhammed-sinan-m/" target="_blank" rel="noopener noreferrer" class="dev-linkedin-btn"
+                                title="LinkedIn" aria-label="Muhammed Sinan M on LinkedIn">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                    <path
+                                        d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+                                </svg>
+                            </a>
+                        </div>
+                        <div class="dev-header">
+                            <div class="dev-avatar">
+                                <img src="{{ url_for('static', filename='images/team/sinan.webp') }}?v={{ asset_v }}" alt="Muhammed Sinan M" draggable="false" loading="eager" decoding="async" fetchpriority="high">
+                            </div>
+                            <div class="dev-meta">
+                                <h3 class="dev-name">Muhammed <em>Sinan M</em></h3>
+                                <span class="dev-batch-tag">BCA 2024 - 28</span>
+                                <p class="dev-role">Full Stack Developer &amp; Architect</p>
+                            </div>
+                        </div>
+                        <div class="dev-divider"></div>
+                        <p class="dev-bio">
+                            The driving force behind PYQ Portal. Muhammed Sinan designed, built, and deployed the entire
+                            platform from the ground up — turning an idea into a fast, reliable portal for students.
+                            Passionate about building tools that genuinely solve everyday student problems.
+                        </p>
+                        <div class="dev-card-dim"></div>
                     </div>
-                    <h3 class="dev-name">Muhammed <em>Sinan M</em></h3>
-                    <p class="dev-role">Full Stack Developer &amp; Architect</p>
-                    <div class="dev-divider"></div>
-                    <p class="dev-bio">
-                        The driving force behind PYQ Portal. Muhammed Sinan designed and built the entire system — from
-                        the Flask backend and MySQL database to Supabase storage integration and deployment on Render.
-                        Passionate about building tools that genuinely solve student problems.
-                    </p>
-                    <div class="dev-skills">
-                        <span class="skill-tag">Python</span>
-                        <span class="skill-tag">Flask</span>
-                        <span class="skill-tag">MySQL</span>
-                        <span class="skill-tag">Supabase</span>
-                        <span class="skill-tag">HTML / CSS</span>
+
+                    <div class="dev-card" data-dev-index="1">
+                        <div class="blob"></div>
+                        <span class="dev-index">02 / MCSC Chairman</span>
+                        <div class="dev-social-links">
+                            <a href="https://www.instagram.com/_richrrd._/" target="_blank" rel="noopener noreferrer" class="dev-instagram-btn"
+                                title="Instagram" aria-label="Richard Joseph on Instagram">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zm0 10.162a3.999 3.999 0 1 1 0-7.998 3.999 3.999 0 0 1 0 7.998zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z" />
+                                </svg>
+                            </a>
+                            <a href="https://www.linkedin.com/in/richard-joseph0201/" target="_blank" rel="noopener noreferrer" class="dev-linkedin-btn"
+                                title="LinkedIn" aria-label="Richard Joseph on LinkedIn">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                    <path
+                                        d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+                                </svg>
+                            </a>
+                        </div>
+                        <div class="dev-header">
+                            <div class="dev-avatar">
+                                <img src="{{ url_for('static', filename='images/team/richard.webp') }}?v={{ asset_v }}" alt="Richard Joseph" draggable="false" loading="eager" decoding="async" fetchpriority="high">
+                            </div>
+                            <div class="dev-meta">
+                                <h3 class="dev-name">Richard <em>Joseph</em></h3>
+                                <span class="dev-batch-tag">Maths 2024 - 28</span>
+                                <p class="dev-role">Chairman, MCSC</p>
+                            </div>
+                        </div>
+                        <div class="dev-divider"></div>
+                        <p class="dev-bio">
+                            As Chairman of the Marian College Students Council (MCSC), Richard Joseph championed bringing
+                            PYQ Portal to every department across the campus. Through his coordination and outreach,
+                            students from all streams can easily access and contribute previous year question papers.
+                        </p>
+                        <div class="dev-card-dim"></div>
                     </div>
+
                 </div>
+            </div>
 
-                <div class="dev-card reveal-right">
-                    <div class="blob"></div>
-                    <span class="dev-index">02 / Developer</span>
-                    <a href="https://www.linkedin.com/in/daniel-george-vm/" target="_blank" class="dev-linkedin-btn"
-                        title="LinkedIn">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                            <path
-                                d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
-                        </svg>
-                    </a>
-                    <div class="dev-avatar">
-                        <img src="{{ url_for('static', filename='daniel.jpg') }}" alt="Daniel George VM">
-                    </div>
-                    <h3 class="dev-name">Daniel <em>George VM</em></h3>
-                    <p class="dev-role">Frontend Developer &amp; UI Designer</p>
-                    <div class="dev-divider"></div>
-                    <p class="dev-bio">
-                        The creative eye behind PYQ Portal's interface. Daniel crafted the user experience and visual
-                        design, ensuring the portal is intuitive, accessible, and beautiful across all devices.
-                        Dedicated to making technology feel human and approachable for every student.
-                    </p>
-                    <div class="dev-skills">
-                        <span class="skill-tag">UI Design</span>
-                        <span class="skill-tag">JavaScript</span>
-                        <span class="skill-tag">CSS</span>
-                        <span class="skill-tag">UX</span>
-                        <span class="skill-tag">Figma</span>
-                    </div>
+            <div class="dev-coverflow-nav" aria-label="Developer card controls">
+                <button type="button" class="dev-nav-btn" id="devPrevBtn" aria-label="Previous developer">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+                </button>
+                <div class="dev-nav-dots" id="devNavDots">
+                    <button type="button" class="dev-nav-dot active" data-index="0" aria-label="Show Muhammed Sinan M"></button>
+                    <button type="button" class="dev-nav-dot" data-index="1" aria-label="Show Richard Joseph"></button>
                 </div>
-
+                <button type="button" class="dev-nav-btn" id="devNextBtn" aria-label="Next developer">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                </button>
             </div>
         </div>
     </section>
 
-    <!-- ==================== COLLEGE ==================== -->
+    <section class="mcsc-initiative-section">
+        <div class="container">
+            <div class="mcsc-initiative-top">
+                <div class="mcsc-initiative-header">
+                    <span class="about-section-tag reveal">03 — MCSC 2026 - 27</span>
+                    <h2 class="section-title reveal" style="margin-top: 0.75rem; margin-bottom: 0;">Brought to Every Department with MCSC 2026 - 27</h2>
+                    <div class="blue-rule reveal"></div>
+                    <p class="mcsc-initiative-lead reveal">
+                        Initiated by developer Muhammed Sinan M and expanded across the campus with the support of the
+                        Marian College Students Council (MCSC) 2026 - 27, PYQ Portal grew from a student-built idea into
+                        an open, campus-wide archive — giving every student in every department fast, free access to
+                        previous year question papers.
+                    </p>
+                </div>
+                <div class="mcsc-initiative-brand reveal">
+                    <img src="{{ url_for('static', filename='images/brand/mcsc-logo-2026-27.webp') }}?v={{ asset_v }}" alt="Marian College Students Council 2026 - 27" loading="eager" decoding="async">
+                </div>
+            </div>
+
+            <div class="mcsc-pillars">
+                <div class="mcsc-pillar-card reveal">
+                    <div class="mcsc-pillar-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                        </svg>
+                    </div>
+                    <h3>All Departments Covered</h3>
+                    <p>Organized across every UG, PG, and 5-year programme along with common AEC, MDC, and VAC papers.</p>
+                </div>
+
+                <div class="mcsc-pillar-card reveal">
+                    <div class="mcsc-pillar-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                            <circle cx="9" cy="7" r="4"/>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                        </svg>
+                    </div>
+                    <h3>Student-Driven Archive</h3>
+                    <p>Students can scan or upload missing papers directly from their phones, reviewed before publishing so quality stays high.</p>
+                </div>
+
+                <div class="mcsc-pillar-card reveal">
+                    <div class="mcsc-pillar-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"/>
+                            <polyline points="12 6 12 12 16 14"/>
+                        </svg>
+                    </div>
+                    <h3>A Lasting Campus Resource</h3>
+                    <p>Created by MCSC 2026 - 27 to outlive a single academic year — growing stronger with every batch and semester.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <section class="college-section" style="
-    background-image: url({{ url_for('static', filename='marian-college-bg.jpg') }});
+    background-image: url({{ url_for('static', filename='images/college/marian-bg.webp') }}?v={{ asset_v }});
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
     position: relative;
     padding: 100px 0;
 ">
-        <!-- Dark overlay so text stays readable -->
         <div style="
         position: absolute;
         inset: 0;
@@ -298,7 +260,7 @@
         <div class="college-inner" style="position: relative; z-index: 1;">
             <div class="reveal"
                 style="display: flex; align-items: center; justify-content: center; gap: 1.5rem; margin-bottom: 1.25rem; flex-wrap: wrap;">
-                <img src="{{ url_for('static', filename='mcsc_logo.webp') }}" alt="MCSC Logo"
+                <img src="{{ url_for('static', filename='images/brand/mcsc-logo.webp') }}?v={{ asset_v }}" alt="MCSC Logo"
                     style="height: clamp(60px, 10vw, 85px); width: auto; object-fit: contain; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.3)); margin: 0;">
                 <h2 class="college-name"
                     style="color: #ffffff; font-size: clamp(3rem, 7vw, 4.5rem); line-height: 1; margin: 0;">
@@ -318,72 +280,10 @@
         </div>
     </section>
 
-    <!-- ==================== FOOTER ==================== -->
-    <footer class="mini-footer">
-        <div class="container">
-            <div class="mini-footer-inner">
-                <div class="mini-footer-brand">
-                    <div class="mini-footer-logo">
-                        <svg width="22" height="22" viewBox="0 0 40 40" fill="none">
-                            <defs>
-                                <linearGradient id="fgMark" x1="0" y1="0" x2="40" y2="40"
-                                    gradientUnits="userSpaceOnUse">
-                                    <stop offset="0%" stop-color="#3B82F6" />
-                                    <stop offset="100%" stop-color="#8B5CF6" />
-                                </linearGradient>
-                            </defs>
-                            <path d="M20 10 C14 10 8 12 8 14 L8 30 C8 30 14 28 20 30 Z" fill="url(#fgMark)"
-                                opacity="0.9" />
-                            <path d="M20 10 C26 10 32 12 32 14 L32 30 C32 30 26 28 20 30 Z" fill="url(#fgMark)"
-                                opacity="0.6" />
-                            <line x1="20" y1="10" x2="20" y2="30" stroke="white" stroke-width="1.5"
-                                stroke-linecap="round" opacity="0.8" />
-                            <circle cx="32" cy="10" r="2.5" fill="#F59E0B" />
-                        </svg>
-                    </div>
-                    <span class="mini-footer-name">PYQ Portal</span>
-                    <span class="mini-footer-sep">·</span>
-                    <span class="mini-footer-copy">© 2026 Marian College Students Council</span>
-                </div>
-                <nav class="mini-footer-nav">
-                    <a href="{{ url_for('view_papers') }}" class="mini-footer-link">Browse</a>
-                    <a href="{{ url_for('about') }}" class="mini-footer-link">About</a>
-                    <button class="mini-footer-link" onclick="openPopup('help')">Help</button>
-                </nav>
-            </div>
-        </div>
-    </footer>
+    {% include 'partials/_footer.html' %}
 
-    <!-- ==================== POPUP ==================== -->
-    <div class="popup-overlay" id="popupOverlay" onclick="closePopup()">
-        <div class="popup-card" onclick="event.stopPropagation()">
-            <div class="popup-header-band"></div>
-            <div class="popup-body">
-                <button class="popup-close" onclick="closePopup()">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                        stroke-width="2.5">
-                        <line x1="18" y1="6" x2="6" y2="18" />
-                        <line x1="6" y1="6" x2="18" y2="18" />
-                    </svg>
-                </button>
-                <div class="popup-icon" id="popupIcon"></div>
-                <h3 class="popup-title" id="popupTitle"></h3>
-                <p class="popup-desc" id="popupDesc"></p>
-                <!-- Real <a> tag so mailto opens correctly -->
-                <a class="popup-mail-btn" id="popupMailBtn" href="mailto:pyqportalhelp@gmail.com">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
-                        <polyline points="22,6 12,13 2,6" />
-                    </svg>
-                    <span id="popupMailLabel">pyqportalhelp@gmail.com</span>
-                </a>
-                <p class="popup-tagline">We usually respond within 24 hours</p>
-            </div>
-        </div>
-    </div>
-
-    <script src="{{ url_for('static', filename='script.js') }}"></script>
-    <script src="{{ url_for('static', filename='aboutjs.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/script.js') }}?v={{ asset_v }}"></script>
+    <script src="{{ url_for('static', filename='js/aboutjs.js') }}?v={{ asset_v }}"></script>
 </body>
 
 </html>

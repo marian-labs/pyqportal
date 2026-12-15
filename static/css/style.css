@@ -231,9 +231,11 @@ h1, h2, h3, h4, h5, h6 {
     box-shadow: var(--shadow-md);
 }
 
-.btn-primary:hover {
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-lg);
+@media (hover: hover) and (pointer: fine) {
+    .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-lg);
+    }
 }
 
 .btn-secondary {
@@ -242,9 +244,13 @@ h1, h2, h3, h4, h5, h6 {
     border: 2px solid var(--border-color);
 }
 
-.btn-secondary:hover {
-    border-color: var(--primary-blue);
-    color: var(--primary-blue);
+@media (hover: hover) and (pointer: fine) {
+    .btn-secondary:hover {
+        border-color: var(--primary-blue);
+        color: var(--primary-blue);
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-lg);
+    }
 }
 
 .btn-white {
@@ -253,9 +259,11 @@ h1, h2, h3, h4, h5, h6 {
     box-shadow: var(--shadow-md);
 }
 
-.btn-white:hover {
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-lg);
+@media (hover: hover) and (pointer: fine) {
+    .btn-white:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-lg);
+    }
 }
 
 .btn-large {
@@ -301,10 +309,12 @@ h1, h2, h3, h4, h5, h6 {
     transition: all 0.3s;
 }
 
-.feature-card:hover {
-    transform: translateY(-4px);
-    box-shadow: var(--shadow-lg);
-    border-color: var(--primary-blue);
+@media (hover: hover) and (pointer: fine) {
+    .feature-card:hover {
+        transform: translateY(-4px);
+        box-shadow: var(--shadow-lg);
+        border-color: var(--primary-blue);
+    }
 }
 
 .feature-icon-wrapper {
@@ -375,10 +385,12 @@ h1, h2, h3, h4, h5, h6 {
     transition: all 0.3s;
 }
 
-.dept-card:hover {
-    transform: translateY(-4px);
-    box-shadow: var(--shadow-md);
-    border-color: var(--primary-blue);
+@media (hover: hover) and (pointer: fine) {
+    .dept-card:hover {
+        transform: translateY(-4px);
+        box-shadow: var(--shadow-md);
+        border-color: var(--primary-blue);
+    }
 }
 
 .dept-icon {
@@ -514,8 +526,10 @@ h1, h2, h3, h4, h5, h6 {
     transition: color 0.2s;
 }
 
-.breadcrumb a:hover {
-    color: var(--primary-blue);
+@media (hover: hover) and (pointer: fine) {
+    .breadcrumb a:hover {
+        color: var(--primary-blue);
+    }
 }
 
 .breadcrumb-separator {
@@ -574,8 +588,10 @@ h1, h2, h3, h4, h5, h6 {
     transition: background-color 0.2s;
 }
 
-.btn-reset:hover {
-    background-color: rgba(37, 99, 235, 0.1);
+@media (hover: hover) and (pointer: fine) {
+    .btn-reset:hover {
+        background-color: rgba(37, 99, 235, 0.1);
+    }
 }
 
 .filters-grid {
@@ -625,6 +641,7 @@ h1, h2, h3, h4, h5, h6 {
 /* ==================== RESULTS SECTION ==================== */
 .results-section {
     padding: 2rem 0 5rem;
+    min-height: 58vh;
 }
 
 .results-header {
@@ -659,8 +676,10 @@ h1, h2, h3, h4, h5, h6 {
     transition: all 0.2s;
 }
 
-.view-btn:hover {
-    background-color: var(--gray-50);
+@media (hover: hover) and (pointer: fine) {
+    .view-btn:hover {
+        background-color: var(--gray-50);
+    }
 }
 
 .view-btn.active {
@@ -685,9 +704,11 @@ h1, h2, h3, h4, h5, h6 {
     transition: all 0.3s;
 }
 
-.paper-card:hover {
-    box-shadow: var(--shadow-md);
-    border-color: var(--primary-blue);
+@media (hover: hover) and (pointer: fine) {
+    .paper-card:hover {
+        box-shadow: var(--shadow-md);
+        border-color: var(--primary-blue);
+    }
 }
 
 .paper-info {
@@ -731,10 +752,12 @@ h1, h2, h3, h4, h5, h6 {
     white-space: nowrap;
 }
 
-.btn-download:hover {
-    background-color: #059669;
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-md);
+@media (hover: hover) and (pointer: fine) {
+    .btn-download:hover {
+        background-color: #059669;
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-md);
+    }
 }
 
 .no-results {
@@ -815,7 +838,7 @@ h1, h2, h3, h4, h5, h6 {
 
 .form-row {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 1.5rem;
 }
 
@@ -823,6 +846,7 @@ h1, h2, h3, h4, h5, h6 {
     display: flex;
     flex-direction: column;
     gap: 0.5rem;
+    min-width: 0;
 }
 
 .form-label {
@@ -842,13 +866,51 @@ h1, h2, h3, h4, h5, h6 {
     font-size: 1rem;
     font-family: inherit;
     background: white;
-    transition: all 0.2s;
+    color: var(--text-primary);
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
 }
 
 .form-control:focus {
     outline: none;
     border-color: var(--primary-blue);
     box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+select.form-control {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    padding-right: 2.5rem;
+    background-color: #ffffff;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.9rem center;
+    background-size: 14px 14px;
+    cursor: pointer;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    select.form-control:hover:not(:disabled) {
+        border-color: #cbd5e1;
+    }
+}
+
+select.form-control:focus {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%232563eb' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+}
+
+select.form-control:disabled {
+    background-color: #f8fafc;
+    color: var(--text-secondary);
+    cursor: not-allowed;
+    opacity: 0.78;
 }
 
 textarea.form-control {
@@ -873,9 +935,11 @@ textarea.form-control {
     background: var(--bg-secondary);
 }
 
-.file-upload-area:hover {
-    border-color: var(--primary-blue);
-    background: rgba(37, 99, 235, 0.05);
+@media (hover: hover) and (pointer: fine) {
+    .file-upload-area:hover {
+        border-color: var(--primary-blue);
+        background: rgba(37, 99, 235, 0.05);
+    }
 }
 
 .file-upload-content svg {
@@ -936,10 +1000,12 @@ textarea.form-control {
     transition: all 0.2s;
 }
 
-.btn-remove-file:hover {
-    background: var(--accent-red);
-    border-color: var(--accent-red);
-    color: white;
+@media (hover: hover) and (pointer: fine) {
+    .btn-remove-file:hover {
+        background: var(--accent-red);
+        border-color: var(--accent-red);
+        color: white;
+    }
 }
 
 .form-actions {
@@ -1113,8 +1179,10 @@ textarea.form-control {
     transition: color 0.2s;
 }
 
-.footer-column a:hover {
-    color: white;
+@media (hover: hover) and (pointer: fine) {
+    .footer-column a:hover {
+        color: white;
+    }
 }
 
 /* ==================== RESPONSIVE DESIGN ==================== */
@@ -1279,29 +1347,90 @@ textarea.form-control {
 }
 .announcement-banner {
     background: linear-gradient(90deg, #4f46e5, #7c3aed);
-    color: white;
-    text-align: center;
-    padding: 12px 20px;
-    font-size: 15px;
+    color: #ffffff;
+    padding: 0.65rem 1rem;
+    font-size: 0.92rem;
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 1rem;
+    box-shadow: 0 2px 10px rgba(79, 70, 229, 0.16);
 }
 
-.announcement-banner button {
-    background: rgba(255,255,255,0.2);
-    border: none;
-    color: white;
-    cursor: pointer;
-    padding: 2px 10px;
-    border-radius: 4px;
-    font-size: 14px;
+.announcement-inner {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    text-align: center;
+}
+
+.announcement-copy {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.42rem;
+    line-height: 1.45;
+    letter-spacing: 0.01em;
+}
+
+.announcement-copy strong {
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.announcement-sep {
+    color: rgba(255, 255, 255, 0.55);
     font-weight: 700;
 }
 
-.announcement-banner button:hover {
-    background: rgba(255,255,255,0.35);
+.announcement-icons {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    margin-left: 0.1rem;
+}
+
+.announcement-inline-svg {
+    flex-shrink: 0;
+    vertical-align: middle;
+}
+
+.announcement-close {
+    width: 24px;
+    height: 24px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    color: #ffffff;
+    cursor: pointer;
+    padding: 0;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.18s ease, transform 0.18s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .announcement-close:hover {
+        background: rgba(255, 255, 255, 0.28);
+        transform: scale(1.08);
+    }
+}
+
+@media (max-width: 640px) {
+    .announcement-banner {
+        padding: 0.62rem 0.75rem;
+        font-size: 0.84rem;
+    }
+    .announcement-inner {
+        gap: 0.5rem;
+    }
+    .announcement-sep {
+        display: none;
+    }
 }
 @media (max-width: 768px) {
     .upload-page .main-header {
@@ -1324,7 +1453,13 @@ textarea.form-control {
     select.form-control {
         width: 100%;
         max-width: 100%;
+        min-width: 0;
         box-sizing: border-box;
+        font-size: 16px;
+    }
+
+    select.form-control {
+        padding-right: 2.4rem;
     }
 
     .form-row {
@@ -1341,26 +1476,6 @@ textarea.form-control {
         max-width: 100%;
         overflow: hidden;
     }
-}
-.dept-coming-soon {
-    opacity: 0.5;
-    cursor: default;
-    pointer-events: none;
-    position: relative;
-    overflow: hidden;
-}
-
-.dept-coming-soon::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: repeating-linear-gradient(
-        45deg,
-        transparent,
-        transparent 8px,
-        rgba(0,0,0,0.02) 8px,
-        rgba(0,0,0,0.02) 16px
-    );
 }
 
 .dept-soon-badge {
@@ -1425,10 +1540,12 @@ textarea.form-control {
     transition: box-shadow 0.28s ease, transform 0.28s ease, border-color 0.28s ease;
 }
 
-.tips-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 12px 30px rgba(37, 99, 235, 0.1);
-    border-color: rgba(37, 99, 235, 0.25);
+@media (hover: hover) and (pointer: fine) {
+    .tips-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 30px rgba(37, 99, 235, 0.1);
+        border-color: rgba(37, 99, 235, 0.25);
+    }
 }
 
 /* ---- Card Top ---- */
@@ -1546,10 +1663,12 @@ textarea.form-control {
     transition: background 0.18s, border-color 0.18s, box-shadow 0.18s;
 }
 
-.sem-folder-download-btn:hover {
-    background: #EFF6FF;
-    border-color: #3B82F6;
-    box-shadow: 0 2px 8px rgba(59,130,246,0.18);
+@media (hover: hover) and (pointer: fine) {
+    .sem-folder-download-btn:hover {
+        background: #EFF6FF;
+        border-color: #3B82F6;
+        box-shadow: 0 2px 8px rgba(59,130,246,0.18);
+    }
 }
 
 /* ================================================================
@@ -1642,9 +1761,11 @@ textarea.form-control {
     padding: 0;
 }
 
-.search-hero-clear:hover {
-    background: #E5E7EB;
-    color: #111827;
+@media (hover: hover) and (pointer: fine) {
+    .search-hero-clear:hover {
+        background: #E5E7EB;
+        color: #111827;
+    }
 }
 
 /* Quick filter chips */
@@ -1677,11 +1798,13 @@ textarea.form-control {
     transition: background 0.15s, border-color 0.15s, color 0.15s, transform 0.1s;
 }
 
-.search-chip:hover {
-    background: rgba(59,130,246,0.07);
-    border-color: rgba(59,130,246,0.35);
-    color: #2563EB;
-    transform: translateY(-1px);
+@media (hover: hover) and (pointer: fine) {
+    .search-chip:hover {
+        background: rgba(59,130,246,0.07);
+        border-color: rgba(59,130,246,0.35);
+        color: #2563EB;
+        transform: translateY(-1px);
+    }
 }
 
 .search-chip.active {
@@ -1710,11 +1833,11 @@ textarea.form-control {
 
 /* ── Course Type Badges (Option A) ── */
 .course-type-badge {
-    font-size: 0.65rem;
+    font-size: 0.7rem;
     font-weight: 700;
-    padding: 0.12rem 0.5rem;
-    border-radius: 9999px;
-    letter-spacing: 0.04em;
+    padding: 0.2rem 0.58rem;
+    border-radius: 6px;
+    letter-spacing: 0.045em;
     text-transform: uppercase;
     display: inline-flex;
     align-items: center;
@@ -1722,22 +1845,26 @@ textarea.form-control {
     vertical-align: middle;
 }
 .course-type-badge.badge-core {
-    background: #F3F4F6;
-    color: #4B5563;
-    border: 1px solid #E5E7EB;
+    background: #f1f5f9;
+    color: #334155;
+    border: 1px solid #cbd5e1;
 }
 .course-type-badge.badge-aec {
-    background: #EFF6FF;
-    color: #1D4ED8;
-    border: 1px solid #BFDBFE;
+    background: #dbeafe;
+    color: #1e40af;
+    border: 1px solid #93c5fd;
 }
 .course-type-badge.badge-mdc {
-    background: #FAF5FF;
-    color: #7E22CE;
-    border: 1px solid #E9D5FF;
+    background: #f3e8ff;
+    color: #6b21a8;
+    border: 1px solid #d8b4fe;
 }
 .course-type-badge.badge-vac {
-    background: #ECFDF5;
-    color: #047857;
-    border: 1px solid #A7F3D0;
+    background: #d1fae5;
+    color: #065f46;
+    border: 1px solid #6ee7b7;
+}
+
+a, button, [role="button"], input, select, textarea, label {
+    -webkit-tap-highlight-color: transparent;
 }

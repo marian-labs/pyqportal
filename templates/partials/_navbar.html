@@ -1,0 +1,126 @@
+    <header class="main-header">
+        <div class="container-fluid">
+            <div class="unified-header">
+                <a href="{{ url_for('home') }}" class="college-brand" style="text-decoration:none;">
+                    <img src="{{ url_for('static', filename='images/brand/mcsc-logo.webp') }}?v={{ asset_v }}"
+                        alt="MCSC Marian College Students Council" class="college-logo"
+                        loading="eager" decoding="sync" fetchpriority="high">
+                </a>
+
+                <a href="{{ url_for('home') }}" class="portal-brand" style="text-decoration:none;">
+                    <div class="portal-logo">
+                        <svg width="36" height="36" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="lgMark" x1="0" y1="0" x2="40" y2="40"
+                                    gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#3B82F6" />
+                                    <stop offset="100%" stop-color="#8B5CF6" />
+                                </linearGradient>
+                            </defs>
+                            <path d="M20 10 C14 10 8 12 8 14 L8 30 C8 30 14 28 20 30 Z" fill="url(#lgMark)"
+                                opacity="0.9" />
+                            <path d="M20 10 C26 10 32 12 32 14 L32 30 C32 30 26 28 20 30 Z" fill="url(#lgMark)"
+                                opacity="0.6" />
+                            <line x1="20" y1="10" x2="20" y2="30" stroke="white" stroke-width="1.5"
+                                stroke-linecap="round" opacity="0.8" />
+                            <circle cx="32" cy="10" r="3" fill="#F59E0B" />
+                            <path
+                                d="M32 8.2 L32.5 9.5 L34 9.5 L32.8 10.4 L33.2 11.8 L32 11 L30.8 11.8 L31.2 10.4 L30 9.5 L31.5 9.5 Z"
+                                fill="white" opacity="0.9" />
+                        </svg>
+                    </div>
+                    <div class="portal-text">
+                        <h1 class="portal-title">PYQ Portal</h1>
+                        <p class="portal-subtitle">Previous Year Question Papers</p>
+                    </div>
+                </a>
+
+                <div class="header-actions">
+                    <nav class="main-nav">
+                        <ul class="nav-list">
+                            <li><a href="{{ url_for('home') }}" class="nav-link{% if active_page == 'home' %} active{% endif %}">Home</a></li>
+                            <li><a href="{{ url_for('view_papers') }}" class="nav-link{% if active_page == 'papers' %} active{% endif %}">Browse</a></li>
+                            <li><a href="{{ url_for('user_upload') }}" class="nav-link{% if active_page == 'user_upload' %} active{% endif %}">Upload Paper</a></li>
+                            {% if session.get('role') == 'admin' %}
+                            <li><a href="{{ url_for('upload_page') }}" class="nav-link{% if active_page == 'upload' %} active{% endif %}">Upload</a></li>
+                            {% endif %}
+                            <li><a href="{{ url_for('about') }}" class="nav-link{% if active_page == 'about' %} active{% endif %}">About</a></li>
+                        </ul>
+                    </nav>
+                    <div class="header-user">
+                        <button type="button" class="icon-btn" onclick="openPopup('help')" title="Help" aria-label="Help">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+                                <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                            </svg>
+                        </button>
+
+                        {% if session.get('user_id') %}
+                        <div class="user-menu desktop-only">
+                            {% if session.get('role') == 'admin' %}
+                            <a href="{{ url_for('admin_panel') }}" target="_blank" rel="noopener noreferrer"
+                                class="user-name" style="text-decoration:none; color:#ffffff;"
+                                title="Open Admin Panel in new tab">{{ session.name or session.email }}</a>
+                            {% else %}
+                            <span class="user-name">{{ session.name or session.email }}</span>
+                            {% endif %}
+                            <a href="{{ url_for('logout') }}" class="btn-logout" title="Logout" aria-label="Logout">
+                                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                                    <polyline points="16 17 21 12 16 7"></polyline>
+                                    <line x1="21" y1="12" x2="9" y2="12"></line>
+                                </svg>
+                            </a>
+                        </div>
+                        {% else %}
+                        <a href="{{ url_for('login_google') }}" class="btn-login desktop-only">Login</a>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <button type="button" class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobileNav">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+
+            <div class="mobile-nav" id="mobileNav">
+                <nav>
+                    <a href="{{ url_for('home') }}" class="mobile-nav-link{% if active_page == 'home' %} active{% endif %}">Home</a>
+                    <a href="{{ url_for('view_papers') }}" class="mobile-nav-link{% if active_page == 'papers' %} active{% endif %}">Browse Papers</a>
+                    <a href="{{ url_for('user_upload') }}" class="mobile-nav-link{% if active_page == 'user_upload' %} active{% endif %}">Upload Paper</a>
+                    {% if session.get('role') == 'admin' %}
+                    <a href="{{ url_for('upload_page') }}" class="mobile-nav-link{% if active_page == 'upload' %} active{% endif %}">Upload</a>
+                    {% endif %}
+                    <a href="{{ url_for('about') }}" class="mobile-nav-link{% if active_page == 'about' %} active{% endif %}">About</a>
+                    <hr class="mobile-nav-divider">
+                    <button class="mobile-nav-link" onclick="openPopup('help')">Help</button>
+                    {% if session.get('user_id') %}
+                    <hr class="mobile-nav-divider">
+                    <div class="mobile-user-row">
+                        {% if session.get('role') == 'admin' %}
+                        <a href="{{ url_for('admin_panel') }}" target="_blank" rel="noopener noreferrer"
+                            class="mobile-nav-user" style="text-decoration:none; color:#ffffff;"
+                            title="Open Admin Panel in new tab">{{ session.name or session.email }}</a>
+                        {% else %}
+                        <span class="mobile-nav-user">{{ session.name or session.email }}</span>
+                        {% endif %}
+                        <a href="{{ url_for('logout') }}" class="mobile-logout-btn" title="Logout" aria-label="Logout">
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                                <polyline points="16 17 21 12 16 7"></polyline>
+                                <line x1="21" y1="12" x2="9" y2="12"></line>
+                            </svg>
+                        </a>
+                    </div>
+                    {% else %}
+                    <hr class="mobile-nav-divider">
+                    <a href="{{ url_for('login_google') }}" class="mobile-nav-link mobile-nav-login">Login</a>
+                    {% endif %}
+                </nav>
+            </div>
+        </div>
+    </header>

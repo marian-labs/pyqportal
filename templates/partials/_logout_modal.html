@@ -1,0 +1,161 @@
+<div class="pyq-logout-backdrop" id="pyqLogoutModal" role="dialog" aria-modal="true" aria-labelledby="pyqLogoutTitle" hidden>
+    <div class="pyq-logout-card">
+        <div class="pyq-logout-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                <polyline points="16 17 21 12 16 7"/>
+                <line x1="21" y1="12" x2="9" y2="12"/>
+            </svg>
+        </div>
+        <h3 class="pyq-logout-title" id="pyqLogoutTitle">Sign out of PYQ Portal?</h3>
+        <p class="pyq-logout-text">You will need to sign in again with your Marian College Google account to view papers or submit uploads.</p>
+        <div class="pyq-logout-actions">
+            <button type="button" class="pyq-logout-btn cancel" id="pyqLogoutCancel">Cancel</button>
+            <a href="{{ url_for('logout') }}" class="pyq-logout-btn confirm" id="pyqLogoutConfirm">Sign Out</a>
+        </div>
+    </div>
+</div>
+<style>
+.pyq-logout-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(15, 23, 42, 0.55);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+.pyq-logout-backdrop[hidden] {
+    display: none;
+}
+.pyq-logout-backdrop.is-open {
+    opacity: 1;
+}
+.pyq-logout-card {
+    width: 100%;
+    max-width: 400px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 1.75rem 1.5rem 1.5rem;
+    box-shadow: 0 24px 48px -12px rgba(15, 23, 42, 0.25);
+    text-align: center;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    transform: scale(0.96) translateY(6px);
+    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.pyq-logout-backdrop.is-open .pyq-logout-card {
+    transform: scale(1) translateY(0);
+}
+.pyq-logout-icon {
+    width: 48px;
+    height: 48px;
+    margin: 0 auto 1rem;
+    border-radius: 12px;
+    background: rgba(239, 68, 68, 0.1);
+    color: #dc2626;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.pyq-logout-title {
+    font-family: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 0 0 0.5rem;
+}
+.pyq-logout-text {
+    font-size: 0.9rem;
+    line-height: 1.55;
+    color: #475569;
+    margin: 0 0 1.4rem;
+}
+.pyq-logout-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+}
+.pyq-logout-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.7rem 1rem;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+.pyq-logout-btn.cancel {
+    background: #f8fafc;
+    border-color: #e2e8f0;
+    color: #334155;
+}
+.pyq-logout-btn.cancel:hover {
+    background: #f1f5f9;
+    border-color: #cbd5e1;
+}
+.pyq-logout-btn.confirm {
+    background: #dc2626;
+    color: #ffffff;
+}
+.pyq-logout-btn.confirm:hover {
+    background: #b91c1c;
+    transform: translateY(-1px);
+}
+@media (max-width: 420px) {
+    .pyq-logout-card {
+        padding: 1.4rem 1.15rem 1.25rem;
+    }
+    .pyq-logout-actions {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+<script>
+(function () {
+    const modal = document.getElementById('pyqLogoutModal');
+    const cancelBtn = document.getElementById('pyqLogoutCancel');
+    const confirmLink = document.getElementById('pyqLogoutConfirm');
+    if (!modal || !cancelBtn || !confirmLink) return;
+
+    function openLogoutModal(href) {
+        if (href) confirmLink.setAttribute('href', href);
+        modal.hidden = false;
+        requestAnimationFrame(() => modal.classList.add('is-open'));
+        document.body.style.overflow = 'hidden';
+        cancelBtn.focus();
+    }
+
+    function closeLogoutModal() {
+        modal.classList.remove('is-open');
+        document.body.style.overflow = '';
+        window.setTimeout(() => {
+            if (!modal.classList.contains('is-open')) modal.hidden = true;
+        }, 180);
+    }
+
+    document.addEventListener('click', (e) => {
+        const link = e.target.closest('a[href$="/logout"]');
+        if (!link || link.id === 'pyqLogoutConfirm') return;
+        e.preventDefault();
+        openLogoutModal(link.getAttribute('href'));
+    });
+
+    cancelBtn.addEventListener('click', closeLogoutModal);
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeLogoutModal();
+    });
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !modal.hidden) closeLogoutModal();
+    });
+})();
+</script>

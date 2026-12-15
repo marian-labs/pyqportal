@@ -34,8 +34,27 @@ ENV/
 .git
 .gitignore
 .github
+.vscode/
+.idea/
+Thumbs.db
 
-# Documentation & Screenshots
+# Documentation, Tests & Local Data
 screenshots/
 *.md
+*.log
+*.sql
+*.dump
+*.zip
+*.tar.gz
 .DS_Store
+.pytest_cache/
+.coverage
+htmlcov/
+node_modules/
+tests/
+cache/
+storage/
+migration_output/
+backups/
+docker-compose.yml
+Dockerfile

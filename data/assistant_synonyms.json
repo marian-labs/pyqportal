@@ -1,0 +1,121 @@
+{
+  "thresholds": {
+    "min_high_confidence": 72.0,
+    "min_suggestion_score": 55.0,
+    "max_papers_returned": 50,
+    "max_suggestions": 4
+  },
+  "chitchat": {
+    "greetings": [
+      "hi", "hii", "hiii", "hello", "hey", "heyy", "hai", "hlo", "hola",
+      "yo", "sup", "good morning", "good afternoon", "good evening", "gm", "ge"
+    ],
+    "thanks": [
+      "thanks", "thank you", "thankyou", "thx", "ty", "tysm", "appreciate it"
+    ],
+    "bye": [
+      "bye", "goodbye", "good bye", "see you", "cya", "ok", "okay", "kk", "cool", "nice", "great", "awesome"
+    ],
+    "role_phrases": [
+      "who are you", "what are you", "your name", "your job", "your role",
+      "what do you do", "what can you do", "how to use", "help", "help me",
+      "who made you", "who built you", "who created you", "who developed",
+      "developer", "developers", "dev", "chairman", "sinan", "richard"
+    ],
+    "greeting_reply": "Hello! I'm the MCSC Paper Assistant for the Marian College PYQ Portal.\nMy job is to check if question papers are available and give you direct **View**, **Download**, and **WhatsApp** share options.\nBuilt by developer **Muhammed Sinan M** (BCA 2024 - 28), with Chairman **Richard Joseph** (MCSC 2026 - 27).",
+    "role_reply": "I'm the MCSC Paper Assistant for the Marian College PYQ Portal.\nMy job is to check whether question papers are available and give you direct **View**, **Download**, and **WhatsApp** share options.\nBuilt by developer **Muhammed Sinan M** (BCA 2024 - 28), with Chairman **Richard Joseph** (MCSC 2026 - 27).",
+    "thanks_reply": "You're welcome! Ask me anytime to check if a question paper is available.",
+    "bye_reply": "Got it! Let me know whenever you need to check a question paper."
+  },
+  "stop_words": [
+    "of", "in", "and", "or", "for", "to", "with", "using", "on", "the", "a", "an",
+    "by", "from", "into", "about", "is", "are", "was", "were", "be", "been",
+    "do", "does", "did", "can", "could", "would", "will", "should", "may", "might",
+    "have", "has", "had", "any", "all", "some", "available", "present", "there", "here",
+    "paper", "papers", "pyq", "pyqs", "question", "questions", "exam", "exams",
+    "please", "pls", "plz", "kindly", "bro", "sir", "mam", "mate",
+    "check", "find", "get", "give", "send", "share", "show", "tell", "list",
+    "me", "you", "i", "we", "us", "my", "our", "it", "this", "that", "these", "those",
+    "need", "needed", "want", "looking", "search", "uploaded", "upload",
+    "link", "links", "pdf", "pdfs", "view", "download", "subject", "subjects", "course"
+  ],
+  "non_acronym_words": [
+    "is", "it", "in", "on", "at", "to", "of", "or", "as", "by", "an", "be",
+    "do", "go", "if", "me", "my", "no", "so", "up", "we", "us", "hi", "ok"
+  ],
+  "course_types": ["AEC", "MDC", "VAC"],
+  "exam_aliases": {
+    "SEA I": ["sea 1", "sea-1", "sea i", "sea-i", "seai", "sea1"],
+    "SEA II": ["sea 2", "sea-2", "sea ii", "sea-ii", "seaii", "sea2"],
+    "ISA": ["isa", "internal", "internals", "midterm"],
+    "CA-1": ["ca 1", "ca-1", "ca1", "ca i"],
+    "CA-2": ["ca 2", "ca-2", "ca2", "ca ii"],
+    "CA-3": ["ca 3", "ca-3", "ca3", "ca iii"],
+    "SEM-Final": ["sem final", "sem-final", "end sem", "end-sem", "ese", "final exam"]
+  },
+  "abbreviations": {
+    "dbms": ["database management system", "database management", "database"],
+    "rdbms": ["relational database", "database management"],
+    "os": ["operating system", "operating systems"],
+    "cn": ["computer network", "computer networks"],
+    "dsa": ["data structure", "data structures and algorithms"],
+    "ds": ["data structure", "data structures", "data science"],
+    "oop": ["object oriented programming"],
+    "oops": ["object oriented programming"],
+    "cpp": ["c++", "programming using c++"],
+    "c++": ["c++", "programming using c++"],
+    "se": ["software engineering"],
+    "ai": ["artificial intelligence"],
+    "ml": ["machine learning"],
+    "toc": ["theory of computation", "automata"],
+    "coa": ["computer organization", "computer architecture"],
+    "ca": ["computer architecture"],
+    "wt": ["web technology", "web programming"],
+    "wp": ["web programming"],
+    "cg": ["computer graphics"],
+    "iot": ["internet of things"],
+    "cc": ["cloud computing"],
+    "cs": ["computer science", "cyber security"],
+    "py": ["python"],
+    "stat": ["statistics", "statistical"],
+    "stats": ["statistics", "statistical"],
+    "eco": ["economics"],
+    "econ": ["economics"],
+    "acc": ["accounting", "accountancy"],
+    "fin": ["finance", "financial"],
+    "hrm": ["human resource management", "human resource"],
+    "ob": ["organizational behaviour", "organisational behaviour"],
+    "mkt": ["marketing"],
+    "psy": ["psychology"],
+    "eng": ["english"],
+    "mal": ["malayalam"],
+    "hin": ["hindi"],
+    "fr": ["french"],
+    "math": ["mathematics"],
+    "maths": ["mathematics"],
+    "comm": ["commerce", "communication"],
+    "evs": ["environmental studies", "environmental science"],
+    "mgmt": ["management"],
+    "bm": ["business management"],
+    "qt": ["quantitative techniques"]
+  },
+  "department_shortcuts": {
+    "bca": "bca",
+    "mca": "mca",
+    "bba": "bba",
+    "mba": "mba",
+    "bcom": "bcom",
+    "b.com": "bcom",
+    "mcom": "mcom",
+    "m.com": "mcom",
+    "msw": "msw",
+    "bsw": "bsw",
+    "psy": "psychology",
+    "psychology": "psychology",
+    "economics": "economics",
+    "english": "english",
+    "mathematics": "mathematics",
+    "physics": "physics",
+    "chemistry": "chemistry"
+  }
+}

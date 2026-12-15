@@ -1,0 +1,38 @@
+    <footer class="mini-footer">
+        <div class="container">
+            <div class="mini-footer-inner">
+                <div class="mini-footer-brand">
+                    <div class="mini-footer-logo">
+                        <svg width="22" height="22" viewBox="0 0 40 40" fill="none">
+                            <defs>
+                                <linearGradient id="fgMark" x1="0" y1="0" x2="40" y2="40"
+                                    gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#3B82F6" />
+                                    <stop offset="100%" stop-color="#8B5CF6" />
+                                </linearGradient>
+                            </defs>
+                            <path d="M20 10 C14 10 8 12 8 14 L8 30 C8 30 14 28 20 30 Z" fill="url(#fgMark)"
+                                opacity="0.9" />
+                            <path d="M20 10 C26 10 32 12 32 14 L32 30 C32 30 26 28 20 30 Z" fill="url(#fgMark)"
+                                opacity="0.6" />
+                            <line x1="20" y1="10" x2="20" y2="30" stroke="white" stroke-width="1.5"
+                                stroke-linecap="round" opacity="0.8" />
+                            <circle cx="32" cy="10" r="2.5" fill="#F59E0B" />
+                        </svg>
+                    </div>
+                    <span class="mini-footer-name">PYQ Portal</span>
+                    <span class="mini-footer-sep">·</span>
+                    <span class="mini-footer-copy">© 2026 Marian College Students Council</span>
+                </div>
+                <nav class="mini-footer-nav">
+                    <a href="{{ url_for('view_papers') }}" class="mini-footer-link">Browse</a>
+                    <a href="{{ url_for('user_upload') }}" class="mini-footer-link">Upload Paper</a>
+                    <a href="{{ url_for('about') }}" class="mini-footer-link">About</a>
+                    <button class="mini-footer-link" onclick="openPopup('help')">Help</button>
+                </nav>
+            </div>
+        </div>
+    </footer>
+    {% include 'partials/_contact_popup.html' %}
+    {% include 'partials/_logout_modal.html' %}
+    {% include 'partials/_chat_widget.html' %}

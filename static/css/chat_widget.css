@@ -1,0 +1,749 @@
+/* PYQ Assistant Floating Widget */
+.pyq-chat-root {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    z-index: 9990;
+    font-family: 'Inter', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.pyq-chat-backdrop {
+    display: none;
+}
+
+.pyq-chat-fab {
+    position: relative;
+    z-index: 9992;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    background: linear-gradient(135deg, #2563EB 0%, #4F46E5 100%);
+    color: #FFFFFF;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 28px rgba(37, 99, 235, 0.36), 0 2px 8px rgba(15, 23, 42, 0.14);
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease;
+    animation: pyqFabFloat 3.6s ease-in-out 0.7s infinite;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.pyq-chat-fab.pyq-fab-enter {
+    animation: pyqFabEnter 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+}
+
+.pyq-chat-fab::after {
+    content: '';
+    position: absolute;
+    inset: -4px;
+    border-radius: 50%;
+    border: 2px solid rgba(59, 130, 246, 0.45);
+    opacity: 0;
+    pointer-events: none;
+    animation: pyqFabPulse 3.6s ease-out 0.7s infinite;
+}
+
+.pyq-chat-root.is-open .pyq-chat-fab {
+    animation-play-state: paused;
+}
+
+.pyq-chat-root.is-open .pyq-chat-fab::after {
+    animation-play-state: paused;
+    opacity: 0;
+}
+
+@keyframes pyqFabEnter {
+    from { opacity: 0; transform: translateY(16px) scale(0.88); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes pyqFabFloat {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-4px); }
+}
+
+@keyframes pyqFabPulse {
+    0%   { transform: scale(0.95); opacity: 0.65; }
+    65%  { transform: scale(1.22); opacity: 0; }
+    100% { transform: scale(1.22); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pyq-chat-fab,
+    .pyq-chat-fab::after {
+        animation: none !important;
+    }
+    .pyq-chat-panel,
+    .pyq-chat-fab svg {
+        transition: none !important;
+    }
+}
+
+.pyq-chat-fab svg {
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+}
+
+.pyq-chat-fab .icon-chat {
+    opacity: 1;
+    transform: rotate(0deg) scale(1);
+}
+
+.pyq-chat-fab .icon-close {
+    opacity: 0;
+    transform: rotate(-90deg) scale(0.7);
+}
+
+.pyq-chat-root.is-open .pyq-chat-fab .icon-chat {
+    opacity: 0;
+    transform: rotate(90deg) scale(0.7);
+}
+
+.pyq-chat-root.is-open .pyq-chat-fab .icon-close {
+    opacity: 1;
+    transform: rotate(0deg) scale(1);
+}
+
+@media (hover: hover) {
+    .pyq-chat-fab:hover {
+        transform: translateY(-2px) scale(1.04);
+        box-shadow: 0 14px 34px rgba(37, 99, 235, 0.44), 0 4px 12px rgba(15, 23, 42, 0.16);
+    }
+}
+
+.pyq-chat-fab:active {
+    transform: scale(0.96);
+}
+
+.pyq-chat-panel {
+    position: fixed;
+    right: 22px;
+    bottom: 86px;
+    z-index: 9992;
+    width: 390px;
+    max-width: calc(100vw - 24px);
+    height: 540px;
+    max-height: calc(100dvh - 114px);
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 20px;
+    box-shadow: 0 22px 54px -10px rgba(15, 23, 42, 0.22), 0 6px 18px rgba(15, 23, 42, 0.08);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    opacity: 0;
+    visibility: hidden;
+    transform-origin: bottom right;
+    transform: translateY(18px) scale(0.94);
+    pointer-events: none;
+    transition: opacity 0.26s cubic-bezier(0.22, 1, 0.36, 1), transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0.32s;
+}
+
+.pyq-chat-root.is-open .pyq-chat-panel {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+    transition: opacity 0.26s cubic-bezier(0.22, 1, 0.36, 1), transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0s;
+}
+
+.pyq-chat-header {
+    background: linear-gradient(135deg, #2563EB 0%, #4F46E5 100%);
+    color: #FFFFFF;
+    padding: 0.56rem 0.9rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-shrink: 0;
+    user-select: none;
+}
+
+.pyq-chat-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    min-width: 0;
+}
+
+.pyq-chat-avatar {
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    background: rgba(255, 255, 255, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.pyq-chat-title {
+    font-size: 0.94rem;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+}
+
+.pyq-chat-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    flex-shrink: 0;
+}
+
+.pyq-chat-clear-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.28rem 0.6rem;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.26);
+    background: rgba(255, 255, 255, 0.14);
+    color: #FFFFFF;
+    font-size: 0.73rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.16s ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.pyq-chat-close-btn {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    background: rgba(255, 255, 255, 0.14);
+    color: #FFFFFF;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.16s ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+@media (hover: hover) {
+    .pyq-chat-clear-btn:hover,
+    .pyq-chat-close-btn:hover {
+        background: rgba(255, 255, 255, 0.24);
+    }
+}
+
+.pyq-chat-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 1.1rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    scroll-behavior: smooth;
+    overscroll-behavior: contain;
+}
+
+.pyq-msg-row {
+    display: flex;
+    flex-direction: column;
+    max-width: 88%;
+    animation: pyqMsgIn 0.2s ease both;
+}
+
+.pyq-msg-row--user {
+    align-self: flex-end;
+    align-items: flex-end;
+}
+
+.pyq-msg-row--bot {
+    align-self: flex-start;
+    align-items: flex-start;
+}
+
+@keyframes pyqMsgIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.pyq-bubble {
+    padding: 0.85rem 1rem;
+    border-radius: 15px;
+    font-size: 0.865rem;
+    line-height: 1.58;
+    word-wrap: break-word;
+}
+
+.pyq-msg-lines {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.pyq-msg-lines strong {
+    font-weight: 600;
+    color: #1D4ED8;
+}
+
+.pyq-msg-row--user .pyq-bubble {
+    background: linear-gradient(135deg, #2563EB 0%, #4F46E5 100%);
+    color: #FFFFFF;
+    border-bottom-right-radius: 4px;
+    box-shadow: 0 4px 14px rgba(37, 99, 235, 0.22);
+}
+
+.pyq-msg-row--bot .pyq-bubble {
+    background: #FFFFFF;
+    color: #0F172A;
+    border: 1px solid #E2E8F0;
+    border-bottom-left-radius: 4px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+.pyq-home-card {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 0.75rem 0.4rem;
+    text-align: center;
+    box-shadow: none;
+    animation: pyqMsgIn 0.24s ease both;
+}
+
+.pyq-home-card:only-child {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 1rem 0.4rem;
+}
+
+.pyq-home-logo {
+    width: 132px;
+    height: auto;
+    max-height: 92px;
+    object-fit: contain;
+    margin: 0 auto 0.85rem;
+    display: block;
+}
+
+.pyq-home-title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #0F172A;
+    margin-bottom: 0.28rem;
+    letter-spacing: -0.01em;
+}
+
+.pyq-home-desc {
+    font-size: 0.81rem;
+    color: #475569;
+    line-height: 1.45;
+    max-width: 260px;
+    margin: 0 auto;
+}
+
+.pyq-home-signin {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    margin-top: 0.9rem;
+    padding: 0.56rem 1.15rem;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #2563EB 0%, #4F46E5 100%);
+    color: #FFFFFF;
+    font-size: 0.82rem;
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: 0 4px 14px rgba(37, 99, 235, 0.28);
+    transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
+}
+
+@media (hover: hover) {
+    .pyq-home-signin:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 6px 18px rgba(37, 99, 235, 0.36);
+        filter: brightness(1.04);
+        color: #FFFFFF;
+    }
+}
+
+.pyq-question-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-top: 0.95rem;
+}
+
+.pyq-question-card {
+    width: 100%;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+    padding: 0.65rem 0.85rem;
+    border-radius: 12px;
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    color: #1E293B;
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 600;
+    line-height: 1.35;
+    cursor: pointer;
+    transition: border-color 0.16s ease, background-color 0.16s ease, transform 0.16s ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.pyq-question-card svg {
+    flex-shrink: 0;
+    color: #2563EB;
+    opacity: 0.75;
+    transition: transform 0.16s ease, opacity 0.16s ease;
+}
+
+@media (hover: hover) {
+    .pyq-question-card:hover {
+        background: #EFF6FF;
+        border-color: #BFDBFE;
+        transform: translateY(-1px);
+    }
+    .pyq-question-card:hover svg {
+        opacity: 1;
+        transform: translateX(2px);
+    }
+}
+
+.pyq-chips {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.42rem;
+    margin-top: 0.75rem;
+}
+
+.pyq-chip {
+    background: #EFF6FF;
+    color: #1D4ED8;
+    border: 1px solid #DBEAFE;
+    border-radius: 999px;
+    padding: 0.28rem 0.68rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+@media (hover: hover) {
+    .pyq-chip:hover {
+        background: #DBEAFE;
+        border-color: #BFDBFE;
+    }
+}
+
+.pyq-msg-row--bot.pyq-msg-row--papers {
+    max-width: 100%;
+    width: 100%;
+}
+
+.pyq-msg-row--papers .pyq-bubble {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 0.15rem 0.1rem;
+    width: 100%;
+}
+
+.pyq-papers-summary {
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: #1E293B;
+    line-height: 1.4;
+    padding: 0 0.15rem;
+}
+
+.pyq-paper-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    margin-top: 0.65rem;
+}
+
+.pyq-paper-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.58rem;
+    padding: 0.72rem 0.8rem;
+    border-radius: 14px;
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+@media (hover: hover) {
+    .pyq-paper-item:hover {
+        border-color: #93C5FD;
+        box-shadow: 0 4px 14px rgba(37, 99, 235, 0.08);
+    }
+}
+
+.pyq-paper-meta {
+    min-width: 0;
+}
+
+.pyq-paper-title {
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: #0F172A;
+    line-height: 1.32;
+    word-break: break-word;
+}
+
+.pyq-paper-sub {
+    font-size: 0.74rem;
+    color: #475569;
+    margin-top: 2px;
+}
+
+.pyq-paper-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.42rem;
+    width: 100%;
+}
+
+.pyq-paper-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.28rem;
+    padding: 0.42rem 0.4rem;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 0.73rem;
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+    text-decoration: none;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, opacity 0.15s ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.pyq-paper-btn svg {
+    flex-shrink: 0;
+}
+
+.pyq-paper-btn--view {
+    background: #2563EB;
+    color: #FFFFFF;
+}
+
+.pyq-paper-btn--download {
+    background: #FFFFFF;
+    color: #1E293B;
+    border-color: #CBD5E1;
+}
+
+.pyq-paper-btn--whatsapp {
+    grid-column: 1 / -1;
+    background: #ECFDF5;
+    color: #047857;
+    border-color: #A7F3D0;
+}
+
+.pyq-paper-btn:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+@media (hover: hover) {
+    .pyq-paper-btn--view:hover {
+        background: #1D4ED8;
+        color: #FFFFFF;
+    }
+    .pyq-paper-btn--download:hover {
+        background: #F1F5F9;
+        border-color: #94A3B8;
+        color: #0F172A;
+    }
+    .pyq-paper-btn--whatsapp:hover:not(:disabled) {
+        background: #D1FAE5;
+        border-color: #6EE7B7;
+        color: #065F46;
+    }
+}
+
+.pyq-cta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 0.72rem;
+    padding: 0.48rem 0.95rem;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #2563EB 0%, #4F46E5 100%);
+    color: #FFFFFF;
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: 0 3px 10px rgba(37, 99, 235, 0.24);
+    transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+}
+
+@media (hover: hover) {
+    .pyq-cta-btn:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 5px 14px rgba(37, 99, 235, 0.32);
+        filter: brightness(1.04);
+        color: #FFFFFF;
+    }
+}
+
+.pyq-typing {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 0.25rem 0.1rem;
+}
+
+.pyq-typing span {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #94A3B8;
+    animation: pyqBounce 1.2s infinite ease-in-out;
+}
+
+.pyq-typing span:nth-child(2) { animation-delay: 0.16s; }
+.pyq-typing span:nth-child(3) { animation-delay: 0.32s; }
+
+@keyframes pyqBounce {
+    0%, 80%, 100% { transform: scale(0.7); opacity: 0.5; }
+    40% { transform: scale(1); opacity: 1; }
+}
+
+.pyq-chat-form {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.72rem 0.85rem;
+    background: #FFFFFF;
+    border-top: 1px solid #E2E8F0;
+    flex-shrink: 0;
+}
+
+.pyq-chat-input {
+    flex: 1;
+    min-width: 0;
+    border: 1px solid #E2E8F0;
+    border-radius: 999px;
+    padding: 0.56rem 0.95rem;
+    font-size: 0.875rem;
+    font-family: inherit;
+    color: #0F172A;
+    background: #F8FAFC;
+    outline: none;
+    transition: border-color 0.16s ease, background-color 0.16s ease;
+}
+
+.pyq-chat-input:focus {
+    border-color: #3B82F6;
+    background: #FFFFFF;
+}
+
+.pyq-chat-input:disabled {
+    background: #F1F5F9;
+    color: #94A3B8;
+    cursor: not-allowed;
+}
+
+.pyq-chat-send {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: none;
+    background: linear-gradient(135deg, #2563EB 0%, #4F46E5 100%);
+    color: #FFFFFF;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: opacity 0.15s ease, transform 0.15s ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.pyq-chat-send:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+    html.pyq-chat-mobile-lock,
+    body.pyq-chat-mobile-lock {
+        overflow: hidden !important;
+        overscroll-behavior: none;
+    }
+    .pyq-chat-backdrop {
+        display: block;
+        position: fixed;
+        inset: 0;
+        z-index: 950;
+        background: rgba(15, 23, 42, 0.14);
+        backdrop-filter: blur(4px);
+        -webkit-backdrop-filter: blur(4px);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.2s ease;
+        touch-action: none;
+    }
+    .pyq-chat-backdrop.is-open {
+        opacity: 1;
+        pointer-events: auto;
+    }
+    .pyq-chat-root {
+        right: 14px;
+        bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+    }
+    .pyq-chat-fab {
+        width: 52px;
+        height: 52px;
+    }
+    .pyq-chat-panel {
+        left: 10px;
+        right: 10px;
+        bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+        width: auto;
+        max-width: none;
+        height: 70dvh;
+        max-height: calc(100dvh - 96px - env(safe-area-inset-bottom, 0px));
+        border-radius: 18px;
+    }
+    .pyq-chat-input {
+        font-size: 16px;
+    }
+}
+
+.pyq-chat-fab:focus-visible,
+.pyq-question-card:focus-visible,
+.pyq-paper-btn:focus-visible,
+.pyq-cta-btn:focus-visible,
+.pyq-home-signin:focus-visible,
+.pyq-chip:focus-visible,
+.pyq-chat-send:focus-visible {
+    outline: 2px solid #2563EB;
+    outline-offset: 2px;
+}
+
+.pyq-chat-clear-btn:focus-visible,
+.pyq-chat-close-btn:focus-visible {
+    outline: 2px solid #FFFFFF;
+    outline-offset: 2px;
+}

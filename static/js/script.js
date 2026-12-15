@@ -18,7 +18,7 @@ if (document.getElementById('semFolders')) {
     let activeType = null;
     let skipHashUpdate = false;
 
-    const isFiveYear = window.CURRENT_DEPARTMENT_STREAM === '5year' || window.CURRENT_DEPARTMENT === 'msc-physics';
+    const isFiveYear = window.CURRENT_DEPARTMENT_STREAM === '5year';
     const EXAM_TYPES  = isFiveYear
         ? ['CA-1', 'CA-2', 'CA-3', 'SEM-Final']
         : ['SEA I', 'SEA II', 'ISA'];
@@ -115,13 +115,28 @@ if (document.getElementById('semFolders')) {
                         </svg>
                     </button>` : ''}
                     <div class="sem-folder-icon-wrap">
-                        <svg viewBox="0 0 48 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <rect x="0" y="8" width="48" height="30" rx="4" fill="${isEmpty ? '#D1D5DB' : '#BFDBFE'}"/>
-                            <rect x="0" y="12" width="48" height="26" rx="4" fill="${isEmpty ? '#E5E7EB' : '#DBEAFE'}"/>
-                            <rect x="2" y="6" width="20" height="8" rx="3" fill="${isEmpty ? '#D1D5DB' : '#93C5FD'}"/>
-                            <rect x="4" y="18" width="40" height="3" rx="1.5" fill="${isEmpty ? '#9CA3AF' : '#3B82F6'}" opacity="0.4"/>
-                            <rect x="4" y="24" width="32" height="3" rx="1.5" fill="${isEmpty ? '#9CA3AF' : '#3B82F6'}" opacity="0.3"/>
-                            <rect x="4" y="30" width="36" height="3" rx="1.5" fill="${isEmpty ? '#9CA3AF' : '#3B82F6'}" opacity="0.2"/>
+                        <svg viewBox="0 0 64 56" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <defs>
+                                <linearGradient id="semBack_${sem}" x1="4" y1="8" x2="60" y2="48" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="${isEmpty ? '#CBD5E1' : '#60A5FA'}"/>
+                                    <stop offset="100%" stop-color="${isEmpty ? '#94A3B8' : '#3B82F6'}"/>
+                                </linearGradient>
+                                <linearGradient id="semFront_${sem}" x1="8" y1="18" x2="58" y2="50" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="${isEmpty ? '#E2E8F0' : '#3B82F6'}"/>
+                                    <stop offset="100%" stop-color="${isEmpty ? '#CBD5E1' : '#2563EB'}"/>
+                                </linearGradient>
+                            </defs>
+                            <path d="M4 13.5C4 10.46 6.46 8 9.5 8H21.8C23.59 8 25.27 8.87 26.3 10.33L28.2 13H54.5C57.54 13 60 15.46 60 18.5V43.5C60 46.54 57.54 49 54.5 49H9.5C6.46 49 4 46.54 4 43.5V13.5Z" fill="url(#semBack_${sem})"/>
+                            <g class="sem-folder-sheet">
+                                <rect x="12" y="11.5" width="40" height="27" rx="3.5" fill="#FFFFFF" stroke="${isEmpty ? '#CBD5E1' : '#BFDBFE'}" stroke-width="1"/>
+                                <line x1="18" y1="17.5" x2="37" y2="17.5" stroke="${isEmpty ? '#94A3B8' : '#3B82F6'}" stroke-width="2.2" stroke-linecap="round" opacity="0.8"/>
+                                <line x1="18" y1="22.5" x2="29" y2="22.5" stroke="#CBD5E1" stroke-width="2" stroke-linecap="round"/>
+                            </g>
+                            <g class="sem-folder-flap">
+                                <path d="M4 23.5C4 20.46 6.46 18 9.5 18H54.5C57.54 18 60 20.46 60 23.5V43.5C60 46.54 57.54 49 54.5 49H9.5C6.46 49 4 46.54 4 43.5V23.5Z" fill="url(#semFront_${sem})"/>
+                                <path d="M5 23.5C5 21.01 7.01 19 9.5 19H54.5C56.99 19 59 21.01 59 23.5" stroke="rgba(255,255,255,0.48)" stroke-width="1.2" stroke-linecap="round"/>
+                                <rect x="24" y="32" width="16" height="3" rx="1.5" fill="#FFFFFF" opacity="0.34"/>
+                            </g>
                         </svg>
                     </div>
                     <div class="sem-folder-name">Semester ${sem}</div>
@@ -309,14 +324,14 @@ if (document.getElementById('semFolders')) {
                     </div>
                 </div>
                                 <div class="paper-card-actions">
-                    <a href="${escapeHtml(paper.file_url || '')}" class="btn-view-paper" target="_blank">
+                    <a href="${escapeHtml(safePaperUrl(paper.file_url || ''))}" class="btn-view-paper" target="_blank" rel="noopener noreferrer">
                         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                             <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
                             <circle cx="12" cy="12" r="3"></circle>
                         </svg>
                         View
                     </a>
-                    <button class="btn-download-paper" onclick="forceDownload('${escapeHtml(paper.file_url || '')}', '${escapeHtml(paper.subject)}_${escapeHtml(String(paper.year))}.pdf')">
+                    <button class="btn-download-paper" data-url="${escapeHtml(safePaperUrl(paper.file_url || ''))}" data-filename="${escapeHtml((paper.subject || 'paper').trim().replace(/\s+/g, '_') + '_' + (paper.examType && paper.examType !== '—' ? paper.examType.trim().replace(/\s+/g, '_') + '_' : '') + String(paper.year) + '.pdf')}" onclick="forceDownload(this.dataset.url, this.dataset.filename)">
                         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
                             <polyline points="7 10 12 15 17 10"></polyline>
@@ -324,7 +339,7 @@ if (document.getElementById('semFolders')) {
                         </svg>
                         Download
                     </button>
-                    <button class="btn-analyse-paper" onclick="analysePaper(${paper.paper_id}, '${escapeHtml(paper.subject)}')">
+                    <button class="btn-analyse-paper" data-id="${paper.paper_id}" data-subject="${escapeHtml(paper.subject || '')}" onclick="analysePaper(Number(this.dataset.id), this.dataset.subject)">
                         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                              <circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/>
                         </svg>
@@ -372,14 +387,42 @@ window.analysePaper = async function(paperId, subject) {
         }
         const data = await res.json();
         if (data.error) {
-            document.getElementById('analyseResult').innerHTML =
-                `<p style="color:#EF4444;">⚠️ ${data.error}</p>`;
+            const errP = document.createElement('p');
+            errP.style.color = '#EF4444';
+            errP.textContent = '⚠️ ' + String(data.error);
+            const resEl = document.getElementById('analyseResult');
+            resEl.innerHTML = '';
+            resEl.appendChild(errP);
             return;
         }
         document.getElementById('analyseSubject').textContent =
             data.subject + ' — ' + data.exam_type + ' ' + data.year;
-        document.getElementById('analyseResult').innerHTML =
-            marked.parse(data.predictions);
+        const safeMarkdown = String(data.predictions || '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;');
+        const renderedHtml = marked.parse(safeMarkdown);
+        const tmpDoc = new DOMParser().parseFromString(renderedHtml, 'text/html');
+        tmpDoc.querySelectorAll('a[href]').forEach(a => {
+            const href = (a.getAttribute('href') || '').trim();
+            if (!/^(https?:\/\/|\/)/i.test(href)) {
+                a.removeAttribute('href');
+            } else {
+                a.setAttribute('rel', 'noopener noreferrer');
+                a.setAttribute('target', '_blank');
+            }
+        });
+        tmpDoc.querySelectorAll('script,iframe,object,embed').forEach(el => el.remove());
+        tmpDoc.querySelectorAll('*').forEach(el => {
+            Array.from(el.attributes).forEach(attr => {
+                if (attr.name.toLowerCase().startsWith('on')) el.removeAttribute(attr.name);
+            });
+        });
+        const resContainer = document.getElementById('analyseResult');
+        resContainer.innerHTML = '';
+        while (tmpDoc.body.firstChild) {
+            resContainer.appendChild(tmpDoc.body.firstChild);
+        }
     } catch(e) {
         if (e.name === 'AbortError') return;
         document.getElementById('analyseResult').innerHTML =
@@ -392,11 +435,19 @@ window.closeAnalyseModal = function() {
     document.getElementById('analyseModal').style.display = 'none';
 };
 
+    function safePaperUrl(u) {
+        const s = String(u || '').trim();
+        return /^(https?:\/\/|\/)/i.test(s) ? s : '#';
+    }
+
     function escapeHtml(text) {
         if (text == null) return '';
-        const div = document.createElement('div');
-        div.textContent = text;
-        return div.innerHTML;
+        return String(text)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
     }
 
     // ---- View toggle ----
@@ -448,38 +499,52 @@ window.closeAnalyseModal = function() {
         if (isDownloadingSem) return;
         const semPapers = papers.filter(p => String(p.semester) === String(sem) && (p.file_url || p.paper_id));
         if (semPapers.length === 0) {
-            showToast(`⚠️ No papers found for Semester ${sem}.`);
+            showToast(`No papers found for Semester ${sem}.`, 3000, 'warning');
             return;
         }
 
         if (!window.JSZip) {
-            showToast('⚠️ JSZip library is still loading. Please try again in a moment.');
+            showToast('Download tools are still loading. Please try again in a moment.', 3000, 'warning');
             return;
         }
 
         isDownloadingSem = true;
         try {
+            const startedAt = performance.now();
             const zip = new JSZip();
             let done = 0;
-            showToast(`⬇️ Fetching 1 of ${semPapers.length} papers…`);
+            let skipped = 0;
+            let authRedirected = false;
+            showToast(`Preparing ${semPapers.length} paper${semPapers.length === 1 ? '' : 's'}…`, 0, 'download', 5);
 
-            // Fetch in batches of 4 to prevent connection overload and socket timeouts
             const BATCH_SIZE = 4;
-            for (let i = 0; i < semPapers.length; i += BATCH_SIZE) {
+            for (let i = 0; i < semPapers.length && !authRedirected; i += BATCH_SIZE) {
                 const batch = semPapers.slice(i, i + BATCH_SIZE);
                 await Promise.all(batch.map(async (p) => {
+                    if (authRedirected) return;
                     const baseFilename = `${sanitizeFilename(p.subject)}_${sanitizeFilename(p.examType || 'paper')}_${p.year || 'paper'}.pdf`;
                     try {
-                        const targetUrl = (p.file_url && p.file_url.startsWith('http'))
-                            ? ('/proxy-pdf?url=' + encodeURIComponent(p.file_url))
-                            : (p.file_url || ('/paper/' + p.paper_id + '/view'));
-                        const res = await fetch(targetUrl);
-                        if (res.status === 401) {
-                            window.location.href = '/login?next=' + encodeURIComponent(window.location.href);
+                        const targetUrl = '/paper/' + p.paper_id + '/view';
+                        const res = await fetch(targetUrl, {
+                            credentials: 'same-origin',
+                            headers: { 'X-Requested-With': 'XMLHttpRequest' }
+                        });
+                        if (res.status === 401 || (res.redirected && res.url && res.url.includes('/login'))) {
+                            if (!authRedirected) {
+                                authRedirected = true;
+                                window.location.href = '/login?next=' + encodeURIComponent(window.location.href);
+                            }
                             return;
                         }
                         if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                        const ctype = (res.headers.get('content-type') || '').toLowerCase();
+                        if (!ctype.includes('application/pdf')) {
+                            throw new Error(`Non-PDF content-type: ${ctype}`);
+                        }
                         const blob = await res.blob();
+                        if (!blob || blob.size === 0) {
+                            throw new Error('Empty PDF blob');
+                        }
 
                         let uniqueFilename = baseFilename;
                         let counter = 1;
@@ -489,31 +554,41 @@ window.closeAnalyseModal = function() {
                         }
                         zip.file(uniqueFilename, blob);
                     } catch (err) {
+                        skipped++;
                         console.warn(`Skipped ${baseFilename}:`, err);
                     }
-                    done++;
-                    showToast(`⬇️ Fetching ${done} of ${semPapers.length} papers…`);
+                    if (!authRedirected) {
+                        done++;
+                        const fetchPct = Math.max(8, Math.round((done / semPapers.length) * 80));
+                        showToast(`Fetching ${done} of ${semPapers.length} papers…`, 0, 'download', fetchPct);
+                    }
                 }));
             }
 
+            if (authRedirected) return;
+
             const fileCount = Object.keys(zip.files).length;
             if (fileCount === 0) {
-                showToast('⚠️ No papers could be fetched. Please check your connection.');
+                showToast('No papers could be fetched. Please check your connection.', 3500, 'warning');
                 return;
             }
 
-            showToast('📦 Packaging into ZIP…');
-            const zipBlob = await zip.generateAsync({
-                type: 'blob',
-                compression: 'DEFLATE',
-                compressionOptions: { level: 6 }
-            });
+            showToast('Packaging ZIP…', 0, 'package', 82);
+            const zipBlob = await zip.generateAsync(
+                { type: 'blob', compression: 'STORE' },
+                (meta) => {
+                    const zipPct = 82 + Math.round((meta.percent || 0) * 0.16);
+                    showToast('Packaging ZIP…', 0, 'package', zipPct);
+                }
+            );
 
             saveZipBlob(zipBlob, `Semester_${sem}_Papers.zip`);
-            showToast(`✅ Semester ${sem} — ${fileCount} paper${fileCount === 1 ? '' : 's'} downloaded!`);
+            const skipNote = skipped > 0 ? ` (${skipped} unavailable)` : '';
+            const fast = (performance.now() - startedAt) < 700;
+            showToast(`Semester ${sem} — ${fileCount} paper${fileCount === 1 ? '' : 's'} downloaded${skipNote}!`, fast ? 1300 : 1800, 'success', 100);
         } catch (err) {
             console.error('Error downloading semester papers:', err);
-            showToast('⚠️ Failed to generate ZIP. Please try again.');
+            showToast('Failed to generate ZIP. Please try again.', 3500, 'warning');
         } finally {
             isDownloadingSem = false;
         }
@@ -568,308 +643,6 @@ window.closeAnalyseModal = function() {
     applyHash();
 }
 
-// ==================== UPLOAD PAGE FUNCTIONALITY (Admin /upload only) ====================
-if (document.body.classList.contains('upload-page') && document.getElementById('uploadForm')) {
-    const uploadForm     = document.getElementById('uploadForm');
-    const uploadFile     = document.getElementById('uploadFile');
-    const fileUploadArea = document.getElementById('fileUploadArea');
-    const fileSelected   = document.getElementById('fileSelected');
-    const fileName       = document.getElementById('fileName');
-    const fileSize       = document.getElementById('fileSize');
-    const removeFile     = document.getElementById('removeFile');
-
-    // ── Department + Semester → Subject filter (on /upload page) ──
-    (function () {
-        const deptSelect     = document.getElementById('uploadDepartment');
-        const courseTypeGroup = document.getElementById('uploadCourseTypeGroup');
-        const courseTypeSelect = document.getElementById('uploadCourseType');
-        const semesterSelect = document.getElementById('uploadSemester');
-        const subjectSelect  = document.getElementById('uploadSubject');
-        if (!deptSelect || !semesterSelect || !subjectSelect) return;
-
-        const allSubjectOptions = Array.from(subjectSelect.querySelectorAll('option')).filter(o => o.value);
-
-        function updateSemesterDropdown() {
-            const isGeneral = deptSelect.value === 'General';
-            if (isGeneral) {
-                if (courseTypeGroup) courseTypeGroup.style.display = 'block';
-                if (courseTypeSelect) courseTypeSelect.required = true;
-                const cType = courseTypeSelect ? courseTypeSelect.value : '';
-                if (!cType) {
-                    semesterSelect.innerHTML = '<option value="">Select Course Type first</option>';
-                    semesterSelect.disabled = true;
-                    return;
-                }
-                semesterSelect.disabled = false;
-                semesterSelect.innerHTML = '<option value="">Select Semester</option>';
-                const allowedSems = (cType === 'AEC' || cType === 'MDC') ? [1, 2] : (cType === 'VAC' ? [3, 4] : [1, 2]);
-                allowedSems.forEach(i => {
-                    const opt = document.createElement('option');
-                    opt.value = i;
-                    opt.textContent = `Semester ${i}`;
-                    semesterSelect.appendChild(opt);
-                });
-            } else {
-                if (courseTypeGroup) courseTypeGroup.style.display = 'none';
-                if (courseTypeSelect) {
-                    courseTypeSelect.required = false;
-                    courseTypeSelect.value = '';
-                }
-                semesterSelect.disabled = false;
-                const selectedOpt = deptSelect.options[deptSelect.selectedIndex];
-                const stream = selectedOpt ? (selectedOpt.getAttribute('data-stream') || 'FYUGP') : 'FYUGP';
-                const maxSem = stream === '5year' ? 10 : 8;
-                semesterSelect.innerHTML = '<option value="">Select Semester</option>';
-                for (let i = 1; i <= maxSem; i++) {
-                    const opt = document.createElement('option');
-                    opt.value = i;
-                    opt.textContent = `Semester ${i}`;
-                    semesterSelect.appendChild(opt);
-                }
-            }
-        }
-
-        function filterSubjects() {
-            const deptName = deptSelect.value;
-            const isGeneral = deptName === 'General';
-            const cType = courseTypeSelect ? courseTypeSelect.value : '';
-            const semValue = semesterSelect.value;
-
-            if (!deptName) {
-                subjectSelect.disabled = true;
-                subjectSelect.innerHTML = '<option value="">— Select Department first —</option>';
-                subjectSelect.value = '';
-                return;
-            }
-
-            if (isGeneral && !cType) {
-                subjectSelect.disabled = true;
-                subjectSelect.innerHTML = '<option value="">— Select Course Type first —</option>';
-                subjectSelect.value = '';
-                return;
-            }
-
-            if (!semValue) {
-                subjectSelect.disabled = true;
-                subjectSelect.innerHTML = '<option value="">— Select Semester first —</option>';
-                subjectSelect.value = '';
-                return;
-            }
-
-            subjectSelect.disabled = false;
-            subjectSelect.innerHTML = '<option value="">— Select Subject —</option>';
-            let found = 0;
-            allSubjectOptions.forEach(opt => {
-                const optDept = opt.dataset.department || '';
-                const optSem  = opt.dataset.semester || '';
-                const optCType = (opt.dataset.courseType || 'CORE').toUpperCase();
-
-                if (isGeneral) {
-                    if (optDept === 'General' && optCType === cType && String(optSem) === String(semValue)) {
-                        subjectSelect.appendChild(opt.cloneNode(true));
-                        found++;
-                    }
-                } else {
-                    if (optDept === deptName && String(optSem) === String(semValue) && optCType === 'CORE') {
-                        subjectSelect.appendChild(opt.cloneNode(true));
-                        found++;
-                    }
-                }
-            });
-
-            if (found === 0) {
-                subjectSelect.disabled = true;
-                const empty = document.createElement('option');
-                empty.disabled = true;
-                empty.textContent = 'No subjects for Sem ' + semValue + (isGeneral ? ` (${cType})` : '');
-                subjectSelect.appendChild(empty);
-            }
-            subjectSelect.value = '';
-        }
-
-        deptSelect.addEventListener('change', function () {
-            updateSemesterDropdown();
-            semesterSelect.value = '';
-            filterSubjects();
-        });
-
-        if (courseTypeSelect) {
-            courseTypeSelect.addEventListener('change', function () {
-                updateSemesterDropdown();
-                semesterSelect.value = '';
-                filterSubjects();
-            });
-        }
-
-        semesterSelect.addEventListener('change', function () {
-            filterSubjects();
-        });
-
-        filterSubjects();
-    })();
-
-
-
-    if (fileUploadArea) {
-        fileUploadArea.addEventListener('click', (e) => {
-            if (e.target === removeFile || removeFile.contains(e.target)) {
-                e.preventDefault();
-                e.stopPropagation();
-                return;
-            }
-            if (fileSelected && fileSelected.style.display !== 'none') {
-                e.preventDefault();
-                return;
-            }
-            try { uploadFile.value = ''; } catch(e) {}
-        });
-
-        ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
-            fileUploadArea.addEventListener(eventName, e => { e.preventDefault(); e.stopPropagation(); }, false);
-        });
-
-        ['dragenter', 'dragover'].forEach(eventName => {
-            fileUploadArea.addEventListener(eventName, () => {
-                fileUploadArea.style.borderColor = 'var(--primary-blue)';
-                fileUploadArea.style.background = 'rgba(37, 99, 235, 0.05)';
-            }, false);
-        });
-
-        ['dragleave', 'drop'].forEach(eventName => {
-            fileUploadArea.addEventListener(eventName, () => {
-                fileUploadArea.style.borderColor = '';
-                fileUploadArea.style.background = '';
-            }, false);
-        });
-
-        fileUploadArea.addEventListener('drop', (e) => {
-            const files = e.dataTransfer.files;
-            if (files && files.length > 0) {
-                try { uploadFile.files = files; } catch(err) {}
-                handleFileSelect(files[0]);
-            }
-        }, false);
-    }
-
-    if (uploadFile) {
-        uploadFile.addEventListener('change', (e) => {
-            if (e.target.files && e.target.files.length) handleFileSelect(e.target.files[0]);
-        });
-    }
-
-    function handleFileSelect(file) {
-        if (!file) return;
-        const fileNameLower = (file.name || '').toLowerCase();
-        const isPdf = (file.type && file.type.toLowerCase().includes('pdf')) || fileNameLower.endsWith('.pdf');
-        if (!isPdf) {
-            showError('fileError', 'Only PDF files are allowed');
-            clearAdminFile();
-            return;
-        }
-        if (file.size > 5 * 1024 * 1024) {
-            showError('fileError', 'File size must not exceed 5MB');
-            clearAdminFile();
-            return;
-        }
-
-        if (fileName) fileName.textContent = file.name;
-        if (fileSize) fileSize.textContent = formatFileSize(file.size);
-        const uploadContent = document.querySelector('.file-upload-content');
-        if (uploadContent) uploadContent.style.display = 'none';
-        if (fileSelected) fileSelected.style.display = 'flex';
-        hideError('fileError');
-    }
-
-    function clearAdminFile() {
-        try { uploadFile.value = ''; } catch (e) {}
-        const uploadContent = document.querySelector('.file-upload-content');
-        if (uploadContent) uploadContent.style.display = 'block';
-        if (fileSelected) fileSelected.style.display = 'none';
-        hideError('fileError');
-    }
-
-    if (removeFile) {
-        removeFile.addEventListener('click', (e) => {
-            e.preventDefault();
-            e.stopPropagation();
-            clearAdminFile();
-        });
-    }
-
-    function formatFileSize(bytes) {
-        if (bytes === 0) return '0 Bytes';
-        const k = 1024;
-        const sizes = ['Bytes', 'KB', 'MB', 'GB'];
-        const i = Math.floor(Math.log(bytes) / Math.log(k));
-        return Math.round(bytes / Math.pow(k, i) * 100) / 100 + ' ' + sizes[i];
-    }
-
-    function showError(id, msg) {
-        const el = document.getElementById(id);
-        if (el) { el.textContent = msg; el.style.display = 'block'; }
-    }
-
-    function hideError(id) {
-        const el = document.getElementById(id);
-        if (el) el.style.display = 'none';
-    }
-
-    uploadForm.addEventListener('submit', (e) => {
-        document.querySelectorAll('.error-message').forEach(el => el.style.display = 'none');
-        const errBanner = document.getElementById('uploadErrorAlert');
-        if (errBanner) errBanner.style.display = 'none';
-
-        let isValid = true;
-        const deptEl = document.getElementById('uploadDepartment');
-        const subEl  = document.getElementById('uploadSubject');
-        const semEl  = document.getElementById('uploadSemester');
-        const yearEl = document.getElementById('uploadYear');
-        const exEl   = document.getElementById('uploadExamType');
-        const ctEl   = document.getElementById('uploadCourseType');
-
-        if (deptEl && !deptEl.value)  { showError('departmentError', 'Please select a department'); isValid = false; }
-        if (deptEl && deptEl.value === 'General' && ctEl && !ctEl.value) {
-            showError('courseTypeError', 'Please select a course type'); isValid = false;
-        }
-        if (semEl  && !semEl.value)   { showError('semesterError',   'Please select a semester');   isValid = false; }
-        if (subEl  && !subEl.value)   { showError('subjectError',    'Please select a subject');    isValid = false; }
-        if (yearEl && !yearEl.value)  { showError('yearError',       'Please select a year');       isValid = false; }
-        if (exEl   && !exEl.value)    { showError('examTypeError',   'Please select an exam type'); isValid = false; }
-
-        const dupBanner = document.getElementById('duplicateAlert');
-        if (dupBanner && dupBanner.style.display !== 'none') {
-            isValid = false;
-        }
-
-        const fileToSend = uploadFile && uploadFile.files && uploadFile.files[0];
-        if (!fileToSend) {
-            showError('fileError', 'Please select a PDF file');
-            isValid = false;
-        }
-
-        if (!isValid) {
-            e.preventDefault();
-            return false;
-        }
-
-        // Native form submission will proceed.
-        // Update submit button visual state without setting disabled = true synchronously (prevents mobile Chrome net::ERR_FAILED)
-        const submitBtn = uploadForm.querySelector('button[type="submit"]');
-        if (submitBtn) {
-            submitBtn.style.pointerEvents = 'none';
-            submitBtn.innerHTML = `
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                     style="animation: spin 0.8s linear infinite;">
-                    <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83
-                             M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
-                </svg>
-                Uploading…`;
-        }
-
-        return true;
-    });
-}
-
 // ==================== SMOOTH SCROLL ====================
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', function(e) {
@@ -893,13 +666,16 @@ document.addEventListener('DOMContentLoaded', function() {
             e.stopPropagation();
             this.classList.toggle('active');
             mobileNav.classList.toggle('active');
-            document.body.style.overflow = mobileNav.classList.contains('active') ? 'hidden' : '';
+            const isOpen = mobileNav.classList.contains('active');
+            this.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+            document.body.style.overflow = isOpen ? 'hidden' : '';
         });
 
         mobileNav.querySelectorAll('.mobile-nav-link').forEach(link => {
             link.addEventListener('click', function() {
                 mobileMenuToggle.classList.remove('active');
                 mobileNav.classList.remove('active');
+                mobileMenuToggle.setAttribute('aria-expanded', 'false');
                 document.body.style.overflow = '';
             });
         });
@@ -910,6 +686,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 !mobileNav.contains(e.target)) {
                 mobileMenuToggle.classList.remove('active');
                 mobileNav.classList.remove('active');
+                mobileMenuToggle.setAttribute('aria-expanded', 'false');
                 document.body.style.overflow = '';
             }
         });
@@ -923,3 +700,62 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     });
 });
+
+/* ==================== UNIFIED CONTACT POPUP ==================== */
+const _popupData = {
+    help: {
+        icon:   '🎓',
+        iconBg: 'rgba(59,130,246,0.1)',
+        title:  'Need Help?',
+        desc:   'Having trouble finding papers or using the portal? Drop us an email and we\'ll get back to you as soon as possible.',
+        mail:   'mailto:pyqportalhelp@gmail.com?subject=Help Request - PYQ Portal',
+        label:  'pyqportalhelp@gmail.com'
+    }
+};
+
+function openPopup(type) {
+    const d = _popupData[type] || _popupData.help;
+    const icon = document.getElementById('popupIcon');
+    const title = document.getElementById('popupTitle');
+    const desc = document.getElementById('popupDesc');
+    const mailBtn = document.getElementById('popupMailBtn');
+    const mailLabel = document.getElementById('popupMailLabel');
+    const overlay = document.getElementById('popupOverlay');
+    if (!overlay) return;
+    if (icon) {
+        icon.textContent = d.icon;
+        icon.style.background = d.iconBg;
+    }
+    if (title) title.textContent = d.title;
+    if (desc) desc.textContent = d.desc;
+    if (mailBtn) mailBtn.href = d.mail;
+    if (mailLabel) mailLabel.textContent = d.label;
+    overlay.classList.add('active');
+    document.body.style.overflow = 'hidden';
+}
+
+function closePopup() {
+    const overlay = document.getElementById('popupOverlay');
+    if (overlay) overlay.classList.remove('active');
+    document.body.style.overflow = '';
+}
+
+document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') closePopup();
+});
+
+/* ==================== UNIFIED SCROLL REVEAL ==================== */
+(function initUnifiedScrollReveal() {
+    const els = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+    if (!els.length) return;
+    const obs = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) entry.target.classList.add('visible');
+        });
+    }, { threshold: 0.08 });
+    els.forEach(el => {
+        const delay = el.getAttribute('data-reveal-delay');
+        if (delay) el.style.transitionDelay = delay + 'ms';
+        obs.observe(el);
+    });
+})();

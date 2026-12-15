@@ -7,756 +7,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Panel — PYQ Portal</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-
-        :root {
-            --primary-blue: #2563EB;
-            --primary-purple: #7C3AED;
-            --primary-dark: #1E40AF;
-            --accent-green: #10B981;
-            --accent-orange: #F59E0B;
-            --accent-red: #EF4444;
-            --accent-cyan: #06B6D4;
-            --gray-50: #F9FAFB;
-            --gray-100: #F3F4F6;
-            --gray-200: #E5E7EB;
-            --gray-300: #D1D5DB;
-            --gray-400: #9CA3AF;
-            --gray-500: #6B7280;
-            --gray-600: #4B5563;
-            --gray-700: #374151;
-            --gray-800: #1F2937;
-            --gray-900: #111827;
-            --text-primary: #111827;
-            --text-secondary: #6B7280;
-            --border-color: #E5E7EB;
-            --bg-primary: #FFFFFF;
-            --bg-secondary: #F9FAFB;
-            --sidebar-width: 260px;
-            --shadow-sm: 0 1px 3px 0 rgba(0,0,0,.1),0 1px 2px 0 rgba(0,0,0,.06);
-            --shadow-md: 0 4px 6px -1px rgba(0,0,0,.1),0 2px 4px -1px rgba(0,0,0,.06);
-            --shadow-lg: 0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -2px rgba(0,0,0,.05);
-            --radius-sm: .375rem;
-            --radius-md: .5rem;
-            --radius-lg: .75rem;
-            --radius-xl: 1rem;
-        }
-
-        html, body, *, *::before, *::after {
-            -ms-overflow-style: none !important;
-            scrollbar-width: none !important;
-        }
-
-        *::-webkit-scrollbar,
-        ::-webkit-scrollbar {
-            display: none !important;
-            width: 0 !important;
-            height: 0 !important;
-            background: transparent !important;
-        }
-
-        body {
-            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-            background: var(--bg-secondary);
-            color: var(--text-primary);
-            line-height: 1.6;
-            -webkit-font-smoothing: antialiased;
-            min-height: 100vh;
-        }
-
-        h1,h2,h3,h4,h5,h6 { font-family: 'Space Grotesk', sans-serif; font-weight: 700; }
-
-        .admin-layout { display: flex; min-height: 100vh; }
-
-        /* ===== SIDEBAR ===== */
-        .sidebar {
-            width: var(--sidebar-width);
-            background: var(--bg-primary);
-            border-right: 1px solid var(--border-color);
-            display: flex;
-            flex-direction: column;
-            position: fixed;
-            top: 0; left: 0; bottom: 0;
-            z-index: 100;
-            box-shadow: var(--shadow-sm);
-            transition: transform .3s ease;
-        }
-
-        .sidebar-brand {
-            padding: 1.5rem;
-            border-bottom: 1px solid var(--border-color);
-            display: flex;
-            align-items: center;
-            gap: .875rem;
-        }
-
-        .brand-icon {
-            width: 40px; height: 40px;
-            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--primary-purple) 100%);
-            border-radius: var(--radius-md);
-            display: flex; align-items: center; justify-content: center;
-            color: white; font-weight: 800; font-size: .875rem;
-            letter-spacing: -.5px;
-            box-shadow: 0 4px 12px rgba(37,99,235,.35);
-            flex-shrink: 0;
-        }
-
-        .brand-text h2 { font-size: 1.125rem; color: var(--text-primary); line-height: 1.2; }
-        .brand-text span { font-size: .75rem; color: var(--text-secondary); font-weight: 500; }
-
-        .sidebar-nav { flex: 1; padding: 1rem .75rem; overflow-y: auto; }
-
-        .nav-section-label {
-            font-size: .6875rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: .08em;
-            color: var(--gray-400);
-            padding: .5rem .75rem;
-            margin-top: .5rem;
-        }
-
-        .nav-link {
-            display: flex;
-            align-items: center;
-            gap: .75rem;
-            padding: .6875rem .875rem;
-            border-radius: var(--radius-md);
-            color: var(--text-secondary);
-            text-decoration: none;
-            font-weight: 500;
-            font-size: .9375rem;
-            transition: all .2s;
-            cursor: pointer;
-            border: none;
-            background: none;
-            width: 100%;
-            text-align: left;
-            margin-bottom: .125rem;
-        }
-
-        .nav-link:hover { background: var(--gray-50); color: var(--text-primary); }
-
-        .nav-link.active {
-            background: linear-gradient(135deg, rgba(37,99,235,.1) 0%, rgba(124,58,237,.07) 100%);
-            color: var(--primary-blue);
-            font-weight: 600;
-        }
-
-        .nav-link svg { width: 18px; height: 18px; flex-shrink: 0; stroke-width: 2; }
-
-        .nav-link-label { flex: 1; }
-
-        /* pending badge on nav */
-        .nav-badge {
-            display: none;
-            align-items: center;
-            justify-content: center;
-            min-width: 20px;
-            height: 20px;
-            padding: 0 5px;
-            background: var(--accent-orange);
-            color: white;
-            border-radius: 999px;
-            font-size: .6875rem;
-            font-weight: 700;
-            line-height: 1;
-            animation: pulse-badge 2s infinite;
-        }
-        .nav-badge.visible { display: inline-flex; }
-        @keyframes pulse-badge {
-            0%, 100% { box-shadow: 0 0 0 0 rgba(245,158,11,.5); }
-            50% { box-shadow: 0 0 0 5px rgba(245,158,11,0); }
-        }
-
-        .sidebar-footer {
-            padding: 1rem 1.25rem;
-            border-top: 1px solid var(--border-color);
-        }
-
-        .admin-badge {
-            display: flex;
-            align-items: center;
-            gap: .75rem;
-            padding: .75rem;
-            background: var(--bg-secondary);
-            border-radius: var(--radius-md);
-        }
-
-        .admin-avatar {
-            width: 34px; height: 34px;
-            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--primary-purple) 100%);
-            border-radius: 50%;
-            display: flex; align-items: center; justify-content: center;
-            color: white; font-weight: 700; font-size: .8125rem;
-        }
-
-        .admin-info span:first-child { display: block; font-weight: 600; font-size: .875rem; color: var(--text-primary); }
-        .admin-info span:last-child { font-size: .75rem; color: var(--text-secondary); }
-
-        /* ===== MAIN CONTENT ===== */
-        .main-content {
-            margin-left: var(--sidebar-width);
-            flex: 1;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .topbar {
-            background: var(--bg-primary);
-            border-bottom: 1px solid var(--border-color);
-            padding: 1rem 2rem;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            position: sticky;
-            top: 0;
-            z-index: 50;
-        }
-
-        .topbar-left { display: flex; align-items: center; gap: 1rem; }
-
-        .mobile-menu-btn {
-            display: none;
-            background: none;
-            border: none;
-            cursor: pointer;
-            padding: .5rem;
-            border-radius: var(--radius-sm);
-            color: var(--text-secondary);
-        }
-
-        .page-title-area h1 { font-size: 1.375rem; color: var(--text-primary); }
-        .page-title-area p { font-size: .875rem; color: var(--text-secondary); margin-top: .125rem; }
-
-        .topbar-actions { display: flex; align-items: center; gap: .75rem; }
-
-        .btn-back {
-            display: flex;
-            align-items: center;
-            gap: .5rem;
-            padding: .5rem 1rem;
-            background: var(--bg-secondary);
-            color: var(--text-secondary);
-            border: 1px solid var(--border-color);
-            border-radius: var(--radius-md);
-            font-size: .875rem;
-            font-weight: 600;
-            text-decoration: none;
-            transition: all .2s;
-            font-family: inherit;
-            cursor: pointer;
-        }
-
-        .btn-back:hover { background: var(--gray-100); color: var(--text-primary); }
-
-        .content-area { flex: 1; padding: 2rem; }
-
-        /* ===== SECTIONS ===== */
-        .section { display: none; }
-        .section.active { display: block; }
-
-        /* ===== STAT CARDS ===== */
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 1.25rem;
-            margin-bottom: 2rem;
-        }
-
-        .stat-card {
-            background: var(--bg-primary);
-            border: 1px solid var(--border-color);
-            border-radius: var(--radius-xl);
-            padding: 1.5rem;
-            position: relative;
-            overflow: hidden;
-            transition: all .3s;
-        }
-
-        .stat-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
-
-        .stat-card::before {
-            content: '';
-            position: absolute;
-            top: 0; right: 0;
-            width: 80px; height: 80px;
-            border-radius: 0 var(--radius-xl) 0 100%;
-            opacity: .08;
-        }
-
-        .stat-card.blue::before   { background: var(--primary-blue); }
-        .stat-card.purple::before { background: var(--primary-purple); }
-        .stat-card.green::before  { background: var(--accent-green); }
-        .stat-card.orange::before { background: var(--accent-orange); }
-        .stat-card.cyan::before   { background: var(--accent-cyan); }
-
-        .stat-icon {
-            width: 44px; height: 44px;
-            border-radius: var(--radius-lg);
-            display: flex; align-items: center; justify-content: center;
-            margin-bottom: 1rem;
-        }
-
-        .stat-icon.blue   { background: rgba(37,99,235,.1);  color: var(--primary-blue); }
-        .stat-icon.purple { background: rgba(124,58,237,.1); color: var(--primary-purple); }
-        .stat-icon.green  { background: rgba(16,185,129,.1); color: var(--accent-green); }
-        .stat-icon.orange { background: rgba(245,158,11,.1); color: var(--accent-orange); }
-        .stat-icon.cyan   { background: rgba(6,182,212,.1);  color: var(--accent-cyan); }
-
-        .stat-icon svg { width: 22px; height: 22px; stroke-width: 2; }
-
-        .stat-value {
-            font-size: 2rem;
-            font-weight: 800;
-            color: var(--text-primary);
-            font-family: 'Space Grotesk', sans-serif;
-            line-height: 1;
-            margin-bottom: .375rem;
-        }
-
-        .stat-label { font-size: .875rem; color: var(--text-secondary); font-weight: 500; }
-
-        /* ===== WELCOME CARD ===== */
-        .welcome-card {
-            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--primary-purple) 100%);
-            border-radius: var(--radius-xl);
-            padding: 2rem;
-            color: white;
-            margin-bottom: 2rem;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .welcome-card::after {
-            content: '';
-            position: absolute;
-            top: -40px; right: -40px;
-            width: 160px; height: 160px;
-            background: rgba(255,255,255,.06);
-            border-radius: 50%;
-        }
-
-        .welcome-card h2 { font-size: 1.5rem; margin-bottom: .5rem; }
-        .welcome-card p { opacity: .8; font-size: .9375rem; }
-
-        /* ===== CARD ===== */
-        .card {
-            background: var(--bg-primary);
-            border: 1px solid var(--border-color);
-            border-radius: var(--radius-xl);
-            box-shadow: var(--shadow-sm);
-        }
-
-        .card-header {
-            padding: 1.25rem 1.5rem;
-            border-bottom: 1px solid var(--border-color);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 1rem;
-        }
-
-        .card-title { font-size: 1.0625rem; font-weight: 700; color: var(--text-primary); }
-        .card-body { padding: 0; }
-
-        /* ===== BUTTONS ===== */
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: .5rem;
-            padding: .6875rem 1.25rem;
-            font-weight: 600;
-            font-size: .9375rem;
-            border: none;
-            border-radius: var(--radius-md);
-            cursor: pointer;
-            text-decoration: none;
-            transition: all .2s;
-            font-family: inherit;
-            line-height: 1;
-            white-space: nowrap;
-        }
-
-        .btn svg { width: 17px; height: 17px; stroke-width: 2; flex-shrink: 0; }
-
-        .btn-primary {
-            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--primary-purple) 100%);
-            color: white;
-            box-shadow: 0 4px 14px rgba(37,99,235,.35);
-        }
-
-        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(37,99,235,.45); }
-
-        .btn-success { background: var(--accent-green); color: white; }
-        .btn-success:hover { background: #059669; transform: translateY(-1px); }
-
-        .btn-danger { background: var(--accent-red); color: white; }
-        .btn-danger:hover { background: #dc2626; transform: translateY(-1px); }
-
-        .btn-ghost {
-            background: none;
-            color: var(--text-secondary);
-            border: 1px solid var(--border-color);
-        }
-
-        .btn-ghost:hover { background: var(--bg-secondary); color: var(--text-primary); }
-
-        .btn-sm { padding: .4375rem .875rem; font-size: .8125rem; }
-        .btn-sm svg { width: 14px; height: 14px; }
-
-        .btn-icon {
-            width: 34px; height: 34px;
-            padding: 0;
-            border-radius: var(--radius-sm);
-            background: none;
-            border: 1px solid var(--border-color);
-            color: var(--text-secondary);
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            transition: all .2s;
-            font-family: inherit;
-        }
-
-        .btn-icon svg { width: 15px; height: 15px; stroke-width: 2; }
-        .btn-icon:hover { background: var(--bg-secondary); color: var(--text-primary); }
-        .btn-icon.edit:hover   { background: rgba(37,99,235,.08);  color: var(--primary-blue); border-color: rgba(37,99,235,.2); }
-        .btn-icon.delete:hover { background: rgba(239,68,68,.08);  color: var(--accent-red);   border-color: rgba(239,68,68,.2); }
-        .btn-icon.approve:hover { background: rgba(16,185,129,.08); color: var(--accent-green); border-color: rgba(16,185,129,.2); }
-
-        /* ===== TABLE ===== */
-        .table-wrapper { overflow-x: auto; }
-
-        table { width: 100%; border-collapse: collapse; }
-
-        thead th {
-            padding: .875rem 1.25rem;
-            text-align: left;
-            font-size: .75rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: .06em;
-            color: var(--text-secondary);
-            background: var(--bg-secondary);
-            border-bottom: 1px solid var(--border-color);
-        }
-
-        tbody tr { border-bottom: 1px solid var(--border-color); transition: background .15s; }
-        tbody tr:last-child { border-bottom: none; }
-        tbody tr:hover { background: var(--bg-secondary); }
-
-        tbody td { padding: 1rem 1.25rem; font-size: .9375rem; color: var(--text-primary); }
-
-        .td-actions { display: flex; gap: .5rem; flex-wrap: wrap; }
-
-        /* ===== BADGE ===== */
-        .badge {
-            display: inline-flex;
-            align-items: center;
-            padding: .25rem .625rem;
-            border-radius: 2rem;
-            font-size: .75rem;
-            font-weight: 600;
-        }
-
-        .badge-blue   { background: rgba(37,99,235,.1);  color: var(--primary-blue); }
-        .badge-purple { background: rgba(124,58,237,.1); color: var(--primary-purple); }
-        .badge-green  { background: rgba(16,185,129,.1); color: var(--accent-green); }
-        .badge-orange { background: rgba(245,158,11,.1); color: var(--accent-orange); }
-        .badge-gray   { background: var(--gray-100);     color: var(--gray-500); }
-        .badge-cyan   { background: rgba(6,182,212,.1);  color: var(--accent-cyan); }
-
-        /* ===== FORM ===== */
-        .form-group { display: flex; flex-direction: column; gap: .375rem; margin-bottom: 1.125rem; }
-        .form-label { font-weight: 600; font-size: .875rem; color: var(--text-primary); }
-
-        .form-control {
-            padding: .75rem 1rem;
-            border: 2px solid var(--border-color);
-            border-radius: var(--radius-md);
-            font-size: .9375rem;
-            font-family: inherit;
-            background: white;
-            color: var(--text-primary);
-            transition: all .2s;
-            width: 100%;
-        }
-
-        .form-control:focus {
-            outline: none;
-            border-color: var(--primary-blue);
-            box-shadow: 0 0 0 3px rgba(37,99,235,.1);
-        }
-
-        .form-control::placeholder { color: var(--gray-400); }
-        .form-error { font-size: .8125rem; color: var(--accent-red); display: none; }
-
-        /* ===== TOOLBAR & FILTER INPUTS ===== */
-        .table-toolbar {
-            display: flex;
-            align-items: center;
-            gap: 0.625rem;
-            flex-wrap: nowrap;
-        }
-
-        .table-toolbar .filter-input {
-            height: 38px;
-            padding: 0 0.75rem 0 2.25rem;
-            border: 1.5px solid var(--border-color);
-            border-radius: var(--radius-md);
-            font-size: 0.875rem;
-            color: var(--text-primary);
-            background: white;
-            box-sizing: border-box;
-            transition: border-color 0.2s, box-shadow 0.2s;
-            outline: none;
-            min-width: 220px;
-        }
-
-        .table-toolbar .filter-input:focus {
-            border-color: var(--primary-blue);
-            box-shadow: 0 0 0 3px rgba(37,99,235,.1);
-        }
-
-        .table-toolbar .filter-select {
-            height: 38px;
-            line-height: 36px;
-            padding: 0 2rem 0 0.75rem;
-            border: 1.5px solid var(--border-color);
-            border-radius: var(--radius-md);
-            font-size: 0.875rem;
-            color: var(--text-primary);
-            background: white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E") no-repeat right 0.75rem center;
-            -webkit-appearance: none;
-            -moz-appearance: none;
-            appearance: none;
-            box-sizing: border-box;
-            cursor: pointer;
-            outline: none;
-            transition: border-color 0.2s, box-shadow 0.2s;
-        }
-
-        .table-toolbar .filter-select:focus {
-            border-color: var(--primary-blue);
-            box-shadow: 0 0 0 3px rgba(37,99,235,.1);
-        }
-
-        @media (max-width: 768px) {
-            .card-header-responsive {
-                flex-direction: column;
-                align-items: stretch !important;
-                gap: 0.875rem !important;
-            }
-            .table-toolbar {
-                flex-wrap: wrap;
-                width: 100%;
-            }
-            .table-toolbar .filter-input,
-            .table-toolbar .filter-select {
-                flex: 1;
-                min-width: 140px;
-            }
-        }
-
-        /* ===== MODAL ===== */
-        .modal-overlay {
-            position: fixed;
-            inset: 0;
-            background: rgba(0,0,0,.45);
-            backdrop-filter: blur(4px);
-            z-index: 200;
-            display: none;
-            align-items: center;
-            justify-content: center;
-            padding: 1rem;
-        }
-
-        .modal-overlay.open { display: flex; }
-
-        .modal {
-            background: var(--bg-primary);
-            border-radius: var(--radius-xl);
-            box-shadow: var(--shadow-lg);
-            width: 100%;
-            max-width: 480px;
-            animation: modalIn .2s ease;
-        }
-
-        @keyframes modalIn {
-            from { opacity: 0; transform: translateY(-16px) scale(.97); }
-            to   { opacity: 1; transform: translateY(0) scale(1); }
-        }
-
-        .modal-header {
-            padding: 1.375rem 1.5rem 0;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-
-        .modal-title { font-size: 1.125rem; color: var(--text-primary); }
-
-        .modal-close {
-            width: 32px; height: 32px;
-            background: var(--bg-secondary);
-            border: 1px solid var(--border-color);
-            border-radius: var(--radius-sm);
-            display: flex; align-items: center; justify-content: center;
-            cursor: pointer;
-            color: var(--text-secondary);
-            transition: all .2s;
-        }
-
-        .modal-close:hover { background: var(--gray-100); color: var(--text-primary); }
-        .modal-close svg { width: 16px; height: 16px; stroke-width: 2.5; }
-
-        .modal-body { padding: 1.25rem 1.5rem; }
-
-        .modal-footer {
-            padding: 0 1.5rem 1.375rem;
-            display: flex;
-            justify-content: flex-end;
-            gap: .75rem;
-        }
-
-        /* ===== CONFIRM DIALOG ===== */
-        .confirm-icon {
-            width: 52px; height: 52px;
-            background: rgba(239,68,68,.1);
-            border-radius: 50%;
-            display: flex; align-items: center; justify-content: center;
-            margin: 0 auto 1rem;
-        }
-
-        .confirm-icon svg { width: 26px; height: 26px; stroke-width: 2; color: var(--accent-red); }
-        .confirm-icon.green-icon { background: rgba(16,185,129,.1); }
-        .confirm-icon.green-icon svg { color: var(--accent-green); }
-
-        .confirm-text { text-align: center; }
-        .confirm-text h3 { margin-bottom: .5rem; }
-        .confirm-text p { color: var(--text-secondary); font-size: .9375rem; }
-
-        /* ===== TOAST ===== */
-        #toast-container {
-            position: fixed;
-            top: 1.25rem;
-            right: 1.25rem;
-            z-index: 9999;
-            display: flex;
-            flex-direction: column;
-            gap: .625rem;
-        }
-
-        .toast {
-            display: flex;
-            align-items: center;
-            gap: .875rem;
-            padding: .875rem 1.125rem;
-            background: var(--bg-primary);
-            border: 1px solid var(--border-color);
-            border-left: 4px solid;
-            border-radius: var(--radius-lg);
-            box-shadow: var(--shadow-lg);
-            max-width: 360px;
-            animation: toastIn .25s ease;
-            font-size: .9375rem;
-        }
-
-        @keyframes toastIn { from { opacity: 0; transform: translateX(12px); } to { opacity: 1; transform: translateX(0); } }
-
-        .toast.success { border-left-color: var(--accent-green); }
-        .toast.error   { border-left-color: var(--accent-red); }
-        .toast.info    { border-left-color: var(--primary-blue); }
-        .toast-icon { flex-shrink: 0; }
-        .toast-icon svg { width: 18px; height: 18px; stroke-width: 2.5; }
-        .toast.success .toast-icon { color: var(--accent-green); }
-        .toast.error   .toast-icon { color: var(--accent-red); }
-        .toast.info .toast-icon    { color: var(--primary-blue); }
-        .toast-msg { font-weight: 500; color: var(--text-primary); }
-
-        @keyframes spin { 100% { transform: rotate(360deg); } }
-
-        /* ===== EMPTY STATE ===== */
-        .empty-state { text-align: center; padding: 3.5rem 2rem; color: var(--text-secondary); }
-        .empty-state svg { width: 48px; height: 48px; opacity: .25; margin-bottom: 1rem; stroke-width: 1.5; }
-        .empty-state h3 { font-size: 1.125rem; margin-bottom: .375rem; color: var(--text-primary); }
-        .empty-state p { font-size: .9375rem; }
-
-        /* ===== SKELETON ===== */
-        .skeleton {
-            background: linear-gradient(90deg, var(--gray-100) 25%, var(--gray-200) 50%, var(--gray-100) 75%);
-            background-size: 200% 100%;
-            animation: shimmer 1.5s infinite;
-            border-radius: var(--radius-sm);
-        }
-
-        @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
-
-        /* ===== ALERT ===== */
-        .alert {
-            padding: .875rem 1.125rem;
-            border-radius: var(--radius-md);
-            border: 1px solid;
-            margin-bottom: 1.25rem;
-            font-size: .9375rem;
-            display: flex;
-            align-items: flex-start;
-            gap: .75rem;
-        }
-
-        .alert svg { flex-shrink: 0; width: 18px; height: 18px; stroke-width: 2; margin-top: .1rem; }
-        .alert-error   { background: rgba(239,68,68,.06);  border-color: rgba(239,68,68,.25);  color: #b91c1c; }
-        .alert-success { background: rgba(16,185,129,.06); border-color: rgba(16,185,129,.25); color: #065f46; }
-        .alert-info    { background: rgba(37,99,235,.06);  border-color: rgba(37,99,235,.2);   color: var(--primary-dark); }
-
-        /* ===== PENDING REVIEW CARD ===== */
-        .pending-meta {
-            font-size: .8125rem;
-            color: var(--text-secondary);
-            line-height: 1.5;
-        }
-
-        .pending-file {
-            font-weight: 600;
-            color: var(--text-primary);
-            font-size: .9rem;
-        }
-
-        /* ===== MOBILE ===== */
-        .sidebar-overlay {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(0,0,0,.4);
-            z-index: 99;
-        }
-
-        @media (max-width: 768px) {
-            .sidebar { transform: translateX(-100%); }
-            .sidebar.open { transform: translateX(0); }
-            .sidebar-overlay.open { display: block; }
-            .main-content { margin-left: 0; }
-            .mobile-menu-btn { display: flex; align-items: center; justify-content: center; }
-            .content-area { padding: 1.25rem; }
-            .form-row { grid-template-columns: 1fr; }
-            .stats-grid { grid-template-columns: repeat(2, 1fr); }
-        }
-
-        @media (max-width: 480px) {
-            .stats-grid { grid-template-columns: 1fr; }
-            .topbar { padding: .875rem 1.25rem; }
-            .topbar-actions .btn-back { padding: .5rem .625rem; font-size: 0; }
-            .topbar-actions .btn-back svg { width: 18px; height: 18px; }
-        }
-    </style>
+    <meta name="robots" content="noindex, nofollow">
+    {% include 'partials/_fonts.html' %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}?v={{ asset_v }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/custom_select.css') }}?v={{ asset_v }}">
 </head>
 <body>
 
@@ -764,14 +18,9 @@
 <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
 
 <div class="admin-layout">
-    <!-- ========== SIDEBAR ========== -->
     <aside class="sidebar" id="sidebar">
         <a href="{{ url_for('home') }}" class="sidebar-brand" style="text-decoration:none;">
-            <div class="brand-icon">PYQ</div>
-            <div class="brand-text">
-                <h2>Admin</h2>
-                <span>Marian College</span>
-            </div>
+            <img src="{{ url_for('static', filename='images/brand/mcsc-logo-pdf.webp') }}?v={{ asset_v }}" alt="MCSC Logo" class="sidebar-brand-logo" loading="eager" decoding="sync" fetchpriority="high">
         </a>
 
         <nav class="sidebar-nav">
@@ -790,9 +39,10 @@
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
                 <span class="nav-link-label">Subjects</span>
             </a>
-            <a class="nav-link" href="#papers" data-section="papers">
+            <a class="nav-link" href="#papers" data-section="papers" id="navPapers">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14,2 14,8 20,8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10,9 9,9 8,9"/></svg>
                 <span class="nav-link-label">Papers</span>
+                <span class="nav-badge" id="papersNavBadge">0</span>
             </a>
             <a class="nav-link" href="#pending" data-section="pending" id="navPending">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14,2 14,8 20,8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
@@ -818,11 +68,10 @@
         </div>
     </aside>
 
-    <!-- ========== MAIN ========== -->
     <div class="main-content">
         <header class="topbar">
             <div class="topbar-left">
-                <button class="mobile-menu-btn" onclick="openSidebar()">
+                <button type="button" class="mobile-menu-btn" onclick="openSidebar()" aria-label="Open navigation sidebar">
                     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
                 </button>
                 <div class="page-title-area">
@@ -844,10 +93,9 @@
 
         <div class="content-area">
 
-            <!-- ======= DASHBOARD ======= -->
             <div id="section-dashboard" class="section active">
                 <div class="welcome-card">
-                    <h2>👋 Welcome to Admin Panel</h2>
+                    <h2>Welcome to Admin Panel</h2>
                     <p>Manage your PYQ Portal subjects, papers, and settings from here.</p>
                 </div>
 
@@ -914,13 +162,12 @@
                 </div>
             </div>
 
-            <!-- ======= DEPARTMENTS ======= -->
             <div id="section-departments" class="section">
                 <div class="card">
                     <div class="card-header">
                         <div style="display:flex;align-items:center;gap:.75rem;">
                             <span class="card-title">Departments</span>
-                            <span id="departmentCountBadge" class="badge badge-purple" style="display:none;"></span>
+                            <span id="departmentCountBadge" class="clean-label-muted" style="display:none;"></span>
                         </div>
                         <button class="btn btn-primary" onclick="openAddDepartmentModal()">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
@@ -952,13 +199,12 @@
                 </div>
             </div>
 
-            <!-- ======= SUBJECTS ======= -->
             <div id="section-subjects" class="section">
                 <div class="card">
                     <div class="card-header">
                         <div style="display:flex;align-items:center;gap:.75rem;">
                             <span class="card-title">Subjects</span>
-                            <span id="subjectCountBadge" class="badge badge-blue" style="display:none;"></span>
+                            <span id="subjectCountBadge" class="clean-label-muted" style="display:none;"></span>
                         </div>
                         <div style="display:flex; gap:.5rem;">
                             <button class="btn btn-ghost" onclick="openAddDepartmentModal()">
@@ -972,58 +218,51 @@
                         </div>
                     </div>
 
-                    <!-- ── Filter Bar ── -->
-                    <div style="padding:.85rem 1.25rem; border-bottom:1px solid var(--border-color); display:flex; gap:.75rem; flex-wrap:wrap; align-items:center; background:var(--bg-secondary,#f9fafb);">
-                        <!-- Course Type filter -->
-                        <div style="display:flex;flex-direction:column;gap:.25rem;">
-                            <label style="font-size:.7rem;font-weight:700;color:var(--text-secondary);letter-spacing:.06em;text-transform:uppercase;">Course Type</label>
-                            <select id="filterSubjectCourseType" class="form-control" style="min-width:120px;font-size:.85rem;padding:.35rem .7rem;" onchange="applySubjectFilters()">
-                                <option value="">All Types</option>
-                                <option value="CORE">CORE</option>
-                                <option value="AEC">AEC</option>
-                                <option value="MDC">MDC</option>
-                                <option value="VAC">VAC</option>
-                            </select>
-                        </div>
-                        <!-- Dept filter -->
-                        <div style="display:flex;flex-direction:column;gap:.25rem;">
-                            <label style="font-size:.7rem;font-weight:700;color:var(--text-secondary);letter-spacing:.06em;text-transform:uppercase;">Department</label>
-                            <select id="filterSubjectDept" class="form-control" style="min-width:140px;font-size:.85rem;padding:.35rem .7rem;" onchange="applySubjectFilters()">
-                                <option value="">All Departments</option>
-                                <option value="General">General / Common</option>
-                                {% for slug, name in departments.items() %}
-                                <option value="{{ name }}">{{ name }}</option>
-                                {% endfor %}
-                            </select>
-                        </div>
-                        <!-- Sem filter -->
-                        <div style="display:flex;flex-direction:column;gap:.25rem;">
-                            <label style="font-size:.7rem;font-weight:700;color:var(--text-secondary);letter-spacing:.06em;text-transform:uppercase;">Semester</label>
-                            <select id="filterSubjectSem" class="form-control" style="min-width:130px;font-size:.85rem;padding:.35rem .7rem;" onchange="applySubjectFilters()">
-                                <option value="">All Semesters</option>
-                                {% for i in range(1, 9) %}
-                                <option value="{{ i }}">Semester {{ i }}</option>
-                                {% endfor %}
-                            </select>
-                        </div>
-                        <!-- Name search -->
-                        <div style="display:flex;flex-direction:column;gap:.25rem;flex:1;min-width:180px;">
-                            <label style="font-size:.7rem;font-weight:700;color:var(--text-secondary);letter-spacing:.06em;text-transform:uppercase;">Search Name</label>
-                            <div style="position:relative;">
-                                <svg style="position:absolute;left:9px;top:50%;transform:translateY(-50%);color:#9CA3AF;pointer-events:none;" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-                                <input type="text" id="filterSubjectName" class="form-control"
-                                       placeholder="Search subjects…"
-                                       style="padding-left:2rem;font-size:.85rem;"
-                                       oninput="applySubjectFilters()">
+                    <div class="subjects-filter-bar">
+                        <div style="display:flex;align-items:center;gap:.65rem;flex-wrap:wrap;">
+                            <span class="subjects-filter-label">Course Type</span>
+                            <div class="seg-tabs" id="subjectCourseTypeTabs" role="tablist">
+                                <button type="button" class="seg-tab active" data-course-type="" onclick="setSubjectCourseTypeTab(this)">All Types</button>
+                                <button type="button" class="seg-tab" data-course-type="CORE" onclick="setSubjectCourseTypeTab(this)">CORE</button>
+                                <button type="button" class="seg-tab" data-course-type="AEC" onclick="setSubjectCourseTypeTab(this)">AEC</button>
+                                <button type="button" class="seg-tab" data-course-type="MDC" onclick="setSubjectCourseTypeTab(this)">MDC</button>
+                                <button type="button" class="seg-tab" data-course-type="VAC" onclick="setSubjectCourseTypeTab(this)">VAC</button>
                             </div>
-                        </div>
-                        <!-- Clear button -->
-                        <div style="display:flex;flex-direction:column;gap:.25rem;justify-content:flex-end;">
-                            <label style="font-size:.7rem;visibility:hidden;">x</label>
-                            <button class="btn btn-ghost btn-sm" onclick="clearSubjectFilters()" id="clearSubjectFiltersBtn" style="display:none;">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" style="width:14px;height:14px;stroke-width:2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-                                Clear
+                            <input type="hidden" id="filterSubjectCourseType" value="">
+                            <button type="button" class="btn-clear-icon" onclick="clearSubjectFilters()" id="clearSubjectFiltersBtn" title="Reset filters" aria-label="Reset subject filters" disabled>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
                             </button>
+                        </div>
+                        <div class="subjects-filter-row">
+                            <div class="subjects-filter-field">
+                                <label class="subjects-filter-label" for="filterSubjectDept">Department</label>
+                                <select id="filterSubjectDept" class="form-control filter-select-compact" onchange="applySubjectFilters()">
+                                    <option value="">All Departments</option>
+                                    <option value="General">General / Common</option>
+                                    {% for slug, name in departments.items() %}
+                                    <option value="{{ name }}">{{ name }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                            <div class="subjects-filter-field">
+                                <label class="subjects-filter-label" for="filterSubjectSem">Semester</label>
+                                <select id="filterSubjectSem" class="form-control filter-select-compact" onchange="applySubjectFilters()">
+                                    <option value="">All Semesters</option>
+                                    {% for i in range(1, 9) %}
+                                    <option value="{{ i }}">Semester {{ i }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                            <div class="subjects-filter-field">
+                                <label class="subjects-filter-label" for="filterSubjectName">Search Name</label>
+                                <div style="position:relative;">
+                                    <svg style="position:absolute;left:10px;top:50%;transform:translateY(-50%);color:#9CA3AF;pointer-events:none;" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+                                    <input type="text" id="filterSubjectName" class="form-control"
+                                           placeholder="Search subjects…"
+                                           style="padding:.45rem .75rem .45rem 2rem;font-size:.85rem;"
+                                           oninput="applySubjectFilters()">
+                                </div>
+                            </div>
                         </div>
                     </div>
 
@@ -1032,7 +271,6 @@
                             <table>
                                 <thead>
                                     <tr>
-                                        <th>#</th>
                                         <th>Subject Name</th>
                                         <th>Type</th>
                                         <th>Department</th>
@@ -1042,7 +280,7 @@
                                     </tr>
                                 </thead>
                                 <tbody id="subjectsTableBody">
-                                    <tr><td colspan="7" style="text-align:center;padding:2rem;color:var(--text-secondary)">Loading…</td></tr>
+                                    <tr><td colspan="6" style="text-align:center;padding:2rem;color:var(--text-secondary)">Loading…</td></tr>
                                 </tbody>
                             </table>
                         </div>
@@ -1051,15 +289,83 @@
             </div>
 
 
-            <!-- ======= PAPERS ======= -->
             <div id="section-papers" class="section">
                 <div class="card">
                     <div class="card-header">
-                        <span class="card-title">Question Papers</span>
+                        <div style="display:flex;align-items:center;gap:.75rem;">
+                            <span class="card-title">Question Papers</span>
+                            <span id="paperCountBadge" class="clean-label-muted" style="display:none;"></span>
+                        </div>
                         <a href="{{ url_for('upload_page') }}" class="btn btn-primary">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
                             Upload Paper
                         </a>
+                    </div>
+                    <div class="subjects-filter-bar">
+                        <div style="display:flex;align-items:center;gap:.65rem;flex-wrap:wrap;">
+                            <span class="subjects-filter-label">Course Type</span>
+                            <div class="seg-tabs" id="paperCourseTypeTabs" role="tablist">
+                                <button type="button" class="seg-tab active" data-course-type="" onclick="setPaperCourseTypeTab(this)">All Types</button>
+                                <button type="button" class="seg-tab" data-course-type="CORE" onclick="setPaperCourseTypeTab(this)">CORE</button>
+                                <button type="button" class="seg-tab" data-course-type="AEC" onclick="setPaperCourseTypeTab(this)">AEC</button>
+                                <button type="button" class="seg-tab" data-course-type="MDC" onclick="setPaperCourseTypeTab(this)">MDC</button>
+                                <button type="button" class="seg-tab" data-course-type="VAC" onclick="setPaperCourseTypeTab(this)">VAC</button>
+                            </div>
+                            <input type="hidden" id="filterPaperCourseType" value="">
+                            <button type="button" class="btn-clear-icon" onclick="clearPaperFilters()" id="clearPaperFiltersBtn" title="Reset filters" aria-label="Reset paper filters" disabled>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+                            </button>
+                        </div>
+                        <div class="subjects-filter-row">
+                            <div class="subjects-filter-field">
+                                <label class="subjects-filter-label" for="filterPaperDept">Department</label>
+                                <select id="filterPaperDept" class="form-control filter-select-compact" onchange="applyPaperFilters()">
+                                    <option value="">All Departments</option>
+                                    <option value="General">General / Common</option>
+                                    {% for slug, name in departments.items() %}
+                                    <option value="{{ name }}">{{ name }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                            <div class="subjects-filter-field">
+                                <label class="subjects-filter-label" for="filterPaperSem">Semester</label>
+                                <select id="filterPaperSem" class="form-control filter-select-compact" onchange="applyPaperFilters()">
+                                    <option value="">All Semesters</option>
+                                    {% for i in range(1, 9) %}
+                                    <option value="{{ i }}">Semester {{ i }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                            <div class="subjects-filter-field">
+                                <label class="subjects-filter-label" for="filterPaperExam">Exam Type</label>
+                                <select id="filterPaperExam" class="form-control filter-select-compact" onchange="applyPaperFilters()">
+                                    <option value="">All Exam Types</option>
+                                    <option value="SEA I">SEA I</option>
+                                    <option value="SEA II">SEA II</option>
+                                    <option value="ISA">ISA</option>
+                                    <option value="CA-1">CA-1</option>
+                                    <option value="CA-2">CA-2</option>
+                                    <option value="CA-3">CA-3</option>
+                                    <option value="SEM-Final">SEM-Final</option>
+                                </select>
+                            </div>
+                            <div class="subjects-filter-field">
+                                <label class="subjects-filter-label" for="filterPaperSort">Sort By</label>
+                                <select id="filterPaperSort" class="form-control filter-select-compact" onchange="applyPaperFilters()">
+                                    <option value="recent" selected>Recently Uploaded</option>
+                                    <option value="oldest">Oldest Uploaded</option>
+                                    <option value="subject">Subject (A–Z)</option>
+                                    <option value="year_desc">Exam Year (Newest)</option>
+                                </select>
+                            </div>
+                            <div class="subjects-filter-field">
+                                <label class="subjects-filter-label" for="filterPaperSearch">Search Subject</label>
+                                <div style="position:relative;">
+                                    <svg style="position:absolute;left:10px;top:50%;transform:translateY(-50%);color:#9CA3AF;pointer-events:none;" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+                                    <input type="text" id="filterPaperSearch" class="form-control" placeholder="Search papers…" style="padding:.45rem .75rem .45rem 2rem;font-size:.85rem;" oninput="applyPaperFilters()">
+                                </div>
+                            </div>
+                        </div>
                     </div>
                     <div class="card-body">
                         <div class="table-wrapper">
@@ -1085,7 +391,6 @@
                 </div>
             </div>
 
-            <!-- ======= PENDING REVIEWS ======= -->
             <div id="section-pending" class="section">
                 <div class="card">
                     <div class="card-header">
@@ -1093,7 +398,7 @@
                             <span class="card-title">Pending Submissions</span>
                             <span class="badge badge-orange" id="pendingCountBadge" style="display:none">0 pending</span>
                         </div>
-                        <button class="btn btn-ghost btn-sm" onclick="loadPending()">
+                        <button class="btn btn-refresh btn-sm" onclick="loadPending(false, true)">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="23,4 23,11 16,11"/><polyline points="1,20 1,13 8,13"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 11M1 13l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
                             Refresh
                         </button>
@@ -1120,39 +425,84 @@
                         </div>
                     </div>
                 </div>
+
+                <div class="card" style="margin-top:1.5rem;">
+                    <div class="card-header">
+                        <div style="display:flex;align-items:center;gap:.75rem;">
+                            <span class="card-title">Subject Requests</span>
+                            <span class="clean-label-muted" id="pendingSubjectsCountBadge" style="display:none">0 pending</span>
+                        </div>
+                        <button class="btn btn-refresh btn-sm" onclick="loadPendingSubjects()">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="23,4 23,11 16,11"/><polyline points="1,20 1,13 8,13"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 11M1 13l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+                            Refresh
+                        </button>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-wrapper">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Subject Name</th>
+                                        <th>Department</th>
+                                        <th>Type</th>
+                                        <th>Sem</th>
+                                        <th>Requested By</th>
+                                        <th>Submitted</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="pendingSubjectsTableBody">
+                                    <tr><td colspan="7" style="text-align:center;padding:2rem;color:var(--text-secondary)">Loading…</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
             </div>
 
-            <!-- ======= USERS ======= -->
             <div id="section-users" class="section">
                 <div class="card">
                     <div class="card-header card-header-responsive">
                         <div style="display:flex;align-items:center;gap:.75rem;">
                             <span class="card-title">Registered Users</span>
-                            <span class="badge badge-blue" id="usersCountBadge" style="display:none">0 users</span>
+                            <span class="clean-label-muted" id="usersCountBadge" style="display:none">0 users</span>
                         </div>
-                        <div class="table-toolbar">
+                        <div class="table-toolbar" style="display:flex;align-items:center;gap:.65rem;flex-wrap:wrap;">
+                            <div class="seg-tabs" id="usersRoleTabs" role="tablist">
+                                <button type="button" class="seg-tab active" data-role="" onclick="setUsersRoleTab(this)">All Roles</button>
+                                <button type="button" class="seg-tab" data-role="user" onclick="setUsersRoleTab(this)">Students</button>
+                                <button type="button" class="seg-tab" data-role="admin" onclick="setUsersRoleTab(this)">Admins</button>
+                            </div>
+                            <input type="hidden" id="usersRoleFilter" value="">
+                            <button type="button" class="btn-clear-icon" onclick="clearUsersFilters()" id="clearUsersFiltersBtn" title="Reset filters" aria-label="Reset user filters" disabled>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+                            </button>
                             <div style="position:relative;">
-                                <input type="text" id="usersSearchInput" placeholder="Search name or email…" 
-                                    class="filter-input" 
+                                <input type="text" id="usersSearchInput" placeholder="Search name or email…"
+                                    class="filter-input"
                                     oninput="filterUsersList()">
-                                <svg style="position:absolute;left:0.75rem;top:50%;transform:translateY(-50%);width:15px;height:15px;color:var(--text-secondary);pointer-events:none;" 
+                                <svg style="position:absolute;left:0.75rem;top:50%;transform:translateY(-50%);width:15px;height:15px;color:var(--text-secondary);pointer-events:none;"
                                     viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                     <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
                                 </svg>
                             </div>
-                            <select id="usersRoleFilter" class="filter-select" onchange="filterUsersList()">
-                                <option value="">All Roles</option>
-                                <option value="admin">Admins</option>
-                                <option value="user">Students</option>
-                            </select>
-                            <button class="btn btn-ghost btn-sm" style="height:38px;" onclick="loadUsers()">
+                            <button class="btn btn-refresh btn-sm" style="height:38px;" onclick="loadUsers(true)">
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="23,4 23,11 16,11"/><polyline points="1,20 1,13 8,13"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 11M1 13l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
                                 Refresh
                             </button>
                         </div>
                     </div>
                     <div class="card-body">
-                        <div class="table-wrapper">
+                        <div class="users-fast-scroll-bar" id="usersFastScrollBar" style="display:none;">
+                            <span class="users-fast-scroll-label">Fast Scroll</span>
+                            <input type="range" id="usersScrollSlider" class="users-scroll-slider" min="0" max="1000" value="0" aria-label="Fast scroll user registry">
+                            <span class="clean-label-mono users-scroll-pos" id="usersScrollPos">0 / 0</span>
+                            <div style="display:flex;gap:.35rem;">
+                                <button type="button" class="btn btn-ghost btn-sm" onclick="jumpUsersScroll(0)" title="Jump to top">Top</button>
+                                <button type="button" class="btn btn-ghost btn-sm" onclick="jumpUsersScroll(1)" title="Jump to bottom">End</button>
+                            </div>
+                        </div>
+                        <div class="table-wrapper users-table-scroll" id="usersTableScroll">
                             <table>
                                 <thead>
                                     <tr>
@@ -1161,11 +511,10 @@
                                         <th>Role</th>
                                         <th>Approved Papers</th>
                                         <th>Last Login</th>
-                                        <th>User ID</th>
                                     </tr>
                                 </thead>
                                 <tbody id="usersTableBody">
-                                    <tr><td colspan="6" style="text-align:center;padding:2rem;color:var(--text-secondary)">Loading…</td></tr>
+                                    <tr><td colspan="5" style="text-align:center;padding:2rem;color:var(--text-secondary)">Loading…</td></tr>
                                 </tbody>
                             </table>
                         </div>
@@ -1173,13 +522,12 @@
                 </div>
             </div>
 
-        </div><!-- /content-area -->
-    </div><!-- /main-content -->
-</div><!-- /admin-layout -->
+        </div>
+    </div>
+</div>
 
-<!-- ========== DEPARTMENT MODAL (ADD / EDIT) ========== -->
 <div class="modal-overlay" id="modalDepartment">
-    <div class="modal" style="max-width:500px;">
+    <div class="modal" style="max-width:680px;width:94%;">
         <div class="modal-header">
             <h3 class="modal-title" id="deptModalTitle">Add Department</h3>
             <button class="modal-close" onclick="closeModal('modalDepartment')">
@@ -1190,34 +538,39 @@
             <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
             <input type="hidden" name="department_id" id="deptFormId">
             <div class="modal-body">
-                <div class="form-group">
-                    <label class="form-label">Department Name <span style="color:var(--accent-red)">*</span></label>
-                    <input type="text" class="form-control" name="name" id="deptFormName" placeholder="e.g. Master of Computer Applications" required>
-                </div>
-                <div class="form-group">
-                    <label class="form-label">URL Slug <span style="color:var(--accent-red)">*</span></label>
-                    <input type="text" class="form-control" name="slug" id="deptFormSlug" placeholder="e.g. mca" required>
-                </div>
-                <div class="form-group">
-                    <label class="form-label">Code / Short Name</label>
-                    <input type="text" class="form-control" name="code" id="deptFormCode" placeholder="e.g. MCA">
-                </div>
-                <div class="form-group">
-                    <label class="form-label">Program Stream / Curriculum <span style="color:var(--accent-red)">*</span></label>
-                    <select class="form-control" name="stream" id="deptFormStream" required>
-                        <option value="FYUGP">FYUGP (SEA I, SEA II, ISA)</option>
-                        <option value="5year">5 Year Integrated (CA-1, CA-2, CA-3, SEM-Final)</option>
-                    </select>
-                </div>
-                <div class="form-group">
-                    <label class="form-label">Description / Subtitle</label>
-                    <input type="text" class="form-control" name="description" id="deptFormDesc" placeholder="e.g. Master of Computer Applications">
-                </div>
-                <div style="display:flex; gap:1.5rem; margin-top:0.75rem;">
-                    <div class="form-group" style="display:flex; align-items:center; gap:0.5rem; margin:0;">
-                        <input type="checkbox" id="deptFormComingSoon" name="is_coming_soon">
-                        <label for="deptFormComingSoon" style="font-size:0.85rem; font-weight:600; cursor:pointer;">"Coming Soon"</label>
+                <div class="modal-grid-2">
+                    <div class="form-group">
+                        <label class="form-label">Department Name <span style="color:var(--accent-red)">*</span></label>
+                        <input type="text" class="form-control" name="name" id="deptFormName" placeholder="Enter department name" required>
                     </div>
+                    <div class="form-group">
+                        <label class="form-label">URL Slug <span style="color:var(--accent-red)">*</span></label>
+                        <input type="text" class="form-control" name="slug" id="deptFormSlug" placeholder="Enter URL slug" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Code / Short Name</label>
+                        <input type="text" class="form-control" name="code" id="deptFormCode" placeholder="Enter short code">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Program Stream / Curriculum <span style="color:var(--accent-red)">*</span></label>
+                        <select class="form-control" name="stream" id="deptFormStream" required>
+                            <option value="FYUGP">FYUGP (SEA I, SEA II, ISA)</option>
+                            <option value="5year">5 Year Integrated (CA-1, CA-2, CA-3, SEM-Final)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Description / Subtitle</label>
+                        <input type="text" class="form-control" name="description" id="deptFormDesc" placeholder="Brief department description">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Folder Color</label>
+                        <div style="display:flex; align-items:center; gap:0.65rem; height:38px;">
+                            <input type="color" id="deptFormColor" name="folder_color" value="#3b82f6" style="width:42px; height:34px; padding:2px; border:1px solid var(--border-color); border-radius:8px; cursor:pointer; background:transparent; flex-shrink:0;">
+                            <span style="font-size:0.78rem; color:var(--text-secondary);">Auto-assigned or custom</span>
+                        </div>
+                    </div>
+                </div>
+                <div style="display:flex; gap:1.5rem; margin-top:1rem; padding-top:0.85rem; border-top:1px solid var(--border-color);">
                     <div class="form-group" style="display:flex; align-items:center; gap:0.5rem; margin:0;">
                         <input type="checkbox" id="deptFormActive" name="is_active" checked>
                         <label for="deptFormActive" style="font-size:0.85rem; font-weight:600; cursor:pointer;">Active</label>
@@ -1232,7 +585,6 @@
     </div>
 </div>
 
-<!-- ========== ADD SUBJECT MODAL (BULK) ========== -->
 <div class="modal-overlay" id="modalAddSubject">
     <div class="modal" style="max-width:560px;">
         <div class="modal-header">
@@ -1244,14 +596,14 @@
         <div class="modal-body">
             <div id="addSubjectAlert"></div>
 
-            <!-- Shared Department + Course Type + Semester -->
             <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:0.75rem; margin-bottom:1.25rem;">
                 <div class="form-group" style="margin:0;">
                     <label class="form-label">Department <span style="color:var(--accent-red)">*</span></label>
                     <select class="form-control" id="bulkSubjectDept" onchange="onBulkDeptChange()" required>
+                        <option value="">Select department</option>
                         <option value="General">General / Common</option>
                         {% for slug, name in departments.items() %}
-                        <option value="{{ name }}"{% if slug == 'bca' %} selected{% endif %}>{{ name }}</option>
+                        <option value="{{ name }}">{{ name }}</option>
                         {% endfor %}
                     </select>
                 </div>
@@ -1267,27 +619,23 @@
                 <div class="form-group" style="margin:0;">
                     <label class="form-label">Semester <span style="color:var(--accent-red)">*</span></label>
                     <select class="form-control" id="bulkSubjectSem" required>
-                        <option value="">— Select semester —</option>
-                        {% for i in range(1, 9) %}
+                        <option value="">Select semester</option>
+                        {% for i in range(1, 11) %}
                         <option value="{{ i }}">Semester {{ i }}</option>
                         {% endfor %}
                     </select>
                 </div>
             </div>
 
-            <!-- Divider -->
             <div style="display:flex; align-items:center; gap:0.75rem; margin-bottom:1rem;">
                 <span style="font-size:0.8rem; font-weight:700; color:#6B7280; white-space:nowrap;">SUBJECT NAMES</span>
                 <div style="flex:1; height:1px; background:#E5E7EB;"></div>
                 <span style="font-size:0.75rem; color:#9CA3AF;">one per row</span>
             </div>
 
-            <!-- Dynamic subject name rows -->
             <div id="bulkSubjectRows" style="display:flex; flex-direction:column; gap:0.5rem; max-height:280px; overflow-y:auto; padding-right:2px;">
-                <!-- rows injected by JS -->
             </div>
 
-            <!-- Add row button -->
             <button type="button" id="bulkAddRowBtn" onclick="addBulkRow()"
                 style="margin-top:0.75rem; display:inline-flex; align-items:center; gap:0.4rem;
                        background:none; border:1.5px dashed #D1D5DB; border-radius:8px;
@@ -1310,7 +658,6 @@
 </div>
 
 
-<!-- ========== EDIT SUBJECT MODAL ========== -->
 <div class="modal-overlay" id="modalEditSubject">
     <div class="modal">
         <div class="modal-header">
@@ -1326,7 +673,7 @@
                 <input type="hidden" name="subject_id" id="editSubjectId">
                 <div class="form-group">
                     <label class="form-label">Subject Name <span style="color:var(--accent-red)">*</span></label>
-                    <input type="text" class="form-control" name="subject_name" id="editSubjectName" required>
+                    <input type="text" class="form-control" name="subject_name" id="editSubjectName" placeholder="Enter subject name" required>
                 </div>
                 <div class="form-group">
                     <label class="form-label">Course Type <span style="color:var(--accent-red)">*</span></label>
@@ -1340,6 +687,7 @@
                 <div class="form-group" id="editSubjectDeptGroup">
                     <label class="form-label">Department <span style="color:var(--accent-red)">*</span></label>
                     <select class="form-control" name="department" id="editSubjectDepartment" required>
+                        <option value="">Select department</option>
                         <option value="General">General / Common</option>
                         {% for slug, name in departments.items() %}
                         <option value="{{ name }}">{{ name }}</option>
@@ -1349,23 +697,127 @@
                 <div class="form-group">
                     <label class="form-label">Semester <span style="color:var(--accent-red)">*</span></label>
                     <select class="form-control" name="semester" id="editSubjectSemester" required>
-                        <option value="">— Select semester —</option>
-                        {% for i in range(1, 9) %}
+                        <option value="">Select semester</option>
+                        {% for i in range(1, 11) %}
                         <option value="{{ i }}">Semester {{ i }}</option>
                         {% endfor %}
                     </select>
                 </div>
+            </form>
         </div>
         <div class="modal-footer">
             <button type="button" class="btn btn-ghost" onclick="closeModal('modalEditSubject')">Cancel</button>
             <button type="submit" form="editSubjectForm" class="btn btn-primary" id="editSubjectSubmitBtn">Update Subject</button>
         </div>
-            </form>
     </div>
 </div>
 
-<!-- ========== GENERIC CONFIRM MODAL ========== -->
-<div class="modal-overlay" id="modalConfirmDelete">
+<div class="modal-overlay" id="modalEditPaper">
+    <div class="modal" style="max-width:460px;">
+        <div class="modal-header">
+            <h3 class="modal-title">Edit Question Paper</h3>
+            <button class="modal-close" onclick="closeModal('modalEditPaper')" aria-label="Close">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+        </div>
+        <form id="editPaperForm" onsubmit="submitEditPaper(event)">
+            <input type="hidden" id="editPaperId">
+            <div class="modal-body">
+                <div class="form-group">
+                    <label class="form-label" for="editPaperSubject">Subject *</label>
+                    <select id="editPaperSubject" class="form-control" required>
+                        <option value="">Select subject</option>
+                    </select>
+                </div>
+                <div class="form-row-2">
+                    <div class="form-group">
+                        <label class="form-label" for="editPaperYear">Year *</label>
+                        <select id="editPaperYear" class="form-control" required>
+                            {% for y in upload_years | reverse %}
+                            <option value="{{ y }}">{{ y }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="editPaperExamType">Exam Type *</label>
+                        <select id="editPaperExamType" class="form-control" required>
+                            <option value="">Select exam type</option>
+                            <optgroup label="Integrated / 5-Year / PG">
+                                <option value="CA-1">CA-1</option>
+                                <option value="CA-2">CA-2</option>
+                                <option value="CA-3">CA-3</option>
+                                <option value="SEM-Final">SEM-Final</option>
+                            </optgroup>
+                            <optgroup label="FYUGP / UG">
+                                <option value="SEA I">SEA I</option>
+                                <option value="SEA II">SEA II</option>
+                                <option value="ISA">ISA</option>
+                            </optgroup>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-ghost" onclick="closeModal('modalEditPaper')">Cancel</button>
+                <button type="submit" class="btn btn-primary" id="editPaperSubmitBtn">Update Paper</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="modal-overlay" id="modalApproveSubjectRequest">
+    <div class="modal" style="max-width:460px;">
+        <div class="modal-header">
+            <h3 class="modal-title">Review Subject Request</h3>
+            <button class="modal-close" onclick="closeModal('modalApproveSubjectRequest')" aria-label="Close">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+        </div>
+        <form id="approveSubjectRequestForm" onsubmit="submitApproveSubjectRequest(event)">
+            <input type="hidden" id="approveReqSubjectId">
+            <div class="modal-body">
+                <div class="form-group">
+                    <label class="form-label" for="approveReqSubjectName">Subject Name *</label>
+                    <input type="text" id="approveReqSubjectName" class="form-control" placeholder="Enter subject name" required maxlength="150">
+                </div>
+                <div class="form-row-2">
+                    <div class="form-group">
+                        <label class="form-label" for="approveReqSubjectCourseType">Course Type *</label>
+                        <select id="approveReqSubjectCourseType" class="form-control" required>
+                            <option value="CORE">CORE</option>
+                            <option value="AEC">AEC</option>
+                            <option value="MDC">MDC</option>
+                            <option value="VAC">VAC</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="approveReqSubjectSem">Semester *</label>
+                        <select id="approveReqSubjectSem" class="form-control" required>
+                            {% for i in range(1, 11) %}
+                            <option value="{{ i }}">Semester {{ i }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="approveReqSubjectDept">Department *</label>
+                    <select id="approveReqSubjectDept" class="form-control" required>
+                        <option value="General">General / Common</option>
+                        {% for slug, name in departments.items() %}
+                        <option value="{{ name }}">{{ name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-ghost" onclick="closeModal('modalApproveSubjectRequest')">Cancel</button>
+                <button type="submit" class="btn btn-success" id="approveReqSubjectBtn">Approve &amp; Add Subject</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="modal-overlay" id="modalConfirmDelete" data-delete-unlocked-until="{{ delete_pin_unlocked_until|default(0) }}">
     <div class="modal" style="max-width:400px;">
         <div class="modal-body" style="padding:2rem 1.5rem 1rem;">
             <div class="confirm-icon" id="confirmIcon">
@@ -1375,6 +827,13 @@
                 <h3 id="deleteModalTitle">Confirm Action</h3>
                 <p id="deleteModalBody">Are you sure? This action cannot be undone.</p>
             </div>
+            <div id="confirmDeletePinWrap" style="display:none; margin-top:1.15rem; text-align:left;">
+                <label for="deletePinInput" class="form-label" style="font-size:0.82rem; font-weight:600; color:var(--text-secondary); margin-bottom:0.4rem; display:block;">
+                    Admin Security PIN
+                </label>
+                <input type="password" id="deletePinInput" class="form-control" style="width:100%;" placeholder="Enter security PIN" autocomplete="off" spellcheck="false" maxlength="128">
+                <p class="form-error" id="deletePinError" style="margin-top:0.45rem;"></p>
+            </div>
         </div>
         <div class="modal-footer">
             <button class="btn btn-ghost" onclick="closeModal('modalConfirmDelete')">Cancel</button>
@@ -1383,7 +842,6 @@
     </div>
 </div>
 
-<!-- ========== APPROVE CONFIRM MODAL ========== -->
 <div class="modal-overlay" id="modalConfirmApprove">
     <div class="modal" style="max-width:440px;">
         <div class="modal-body" style="padding:1.75rem 1.5rem 1rem;">
@@ -1398,7 +856,7 @@
                         Confirm Exam Type
                     </label>
                     <select id="approveExamType" class="form-control" style="width:100%; font-size:0.875rem;">
-                        <option value="">— Select exam type —</option>
+                        <option value="">Select exam type</option>
                         <optgroup label="Integrated / 5-Year / PG">
                             <option value="CA-1">CA-1</option>
                             <option value="CA-2">CA-2</option>
@@ -1424,1124 +882,8 @@
     </div>
 </div>
 
-<script>
-// ===== NAVIGATION =====
-const pageTitles = {
-    dashboard:   ['Dashboard',         'Overview of your portal activity'],
-    departments: ['Departments',       'Manage academic departments'],
-    subjects:    ['Subjects',          'Manage academic subjects'],
-    papers:      ['Question Papers',   'View and manage uploaded papers'],
-    pending:     ['Pending Reviews',   'Approve or reject user-submitted papers'],
-    users:       ['Registered Users',  'View all registered users and account activity'],
-};
-
-const VALID_SECTIONS = new Set(['dashboard', 'departments', 'subjects', 'papers', 'pending', 'users']);
-
-function showSection(name, pushState = false) {
-    if (!VALID_SECTIONS.has(name)) name = 'dashboard';
-
-    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
-    document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
-
-    const sectionEl = document.getElementById('section-' + name);
-    if (sectionEl) sectionEl.classList.add('active');
-
-    document.querySelectorAll('.nav-link[data-section]').forEach(l => {
-        if (l.dataset.section === name) l.classList.add('active');
-    });
-
-    const [title, sub] = pageTitles[name] || [name, ''];
-    document.getElementById('pageTitle').textContent = title;
-    document.getElementById('pageSubtitle').textContent = sub;
-    closeSidebar();
-
-    // Update URL hash without triggering hashchange again
-    if (location.hash !== '#' + name) {
-        history.pushState(null, '', '#' + name);
-    }
-
-    if (name === 'dashboard')   loadStats();
-    if (name === 'departments') loadDepartments();
-    if (name === 'subjects')    loadSubjects();
-    if (name === 'papers')      loadPapers();
-    if (name === 'pending')     loadPending();
-    if (name === 'users')       loadUsers();
-}
-
-function navigateTo(name) {
-    showSection(name);
-}
-
-// ===== DEPARTMENTS MANAGEMENT =====
-async function loadDepartments() {
-    const tbody = document.getElementById('departmentsTableBody');
-    if (!tbody) return;
-    try {
-        const res = await fetch('/admin/api/departments');
-        if (!res.ok) throw new Error('Failed to load departments');
-        const depts = await res.json();
-
-        const badge = document.getElementById('departmentCountBadge');
-        if (badge) {
-            badge.textContent = depts.length + ' total';
-            badge.style.display = 'inline-flex';
-        }
-
-        if (!depts || depts.length === 0) {
-            tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;padding:2rem;color:var(--text-secondary)">No departments found.</td></tr>';
-            return;
-        }
-
-        tbody.innerHTML = depts.map(d => `
-            <tr>
-                <td>
-                    <div style="font-weight:600;">
-                        <span>${escHtml(d.name)}</span>
-                    </div>
-                </td>
-                <td><code style="font-size:.8125rem;background:var(--bg-secondary);padding:.2rem .4rem;border-radius:4px;">${escHtml(d.slug)}</code></td>
-                <td><strong>${escHtml(d.code || d.name)}</strong></td>
-                <td>
-                    <span class="badge ${d.stream === '5year' ? 'badge-purple' : 'badge-blue'}">
-                        ${d.stream === '5year' ? '5 Year' : 'FYUGP'}
-                    </span>
-                </td>
-                <td style="font-size:.875rem;color:var(--text-secondary);">${escHtml(d.description || '—')}</td>
-                <td><span class="badge badge-blue">${d.paper_count || 0} papers</span></td>
-                <td>
-                    ${d.is_coming_soon ? '<span class="badge badge-orange">Coming Soon</span>' : (d.is_active !== false ? '<span class="badge badge-green">Active</span>' : '<span class="badge badge-gray">Inactive</span>')}
-                </td>
-                <td>
-                    <div class="td-actions">
-                        <button class="btn-icon edit" title="Edit Department" onclick="openEditDepartmentModal(${JSON.stringify(d).replace(/"/g, '&quot;')})">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
-                        </button>
-                        <button class="btn-icon delete" title="Delete Department" onclick="confirmDeleteDepartment(${d.id}, '${escHtml((d.name || '').replace(/'/g, "\\'"))}')">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="3,6 5,6 21,6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
-                        </button>
-                    </div>
-                </td>
-            </tr>
-        `).join('');
-    } catch (err) {
-        tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;color:var(--accent-red);padding:2rem;">Error: ${escHtml(err.message)}</td></tr>`;
-    }
-}
-
-function openAddDepartmentModal() {
-    document.getElementById('deptModalTitle').textContent = 'Add New Department';
-    document.getElementById('deptFormId').value = '';
-    document.getElementById('deptFormName').value = '';
-    document.getElementById('deptFormSlug').value = '';
-    document.getElementById('deptFormSlug').readOnly = false;
-    document.getElementById('deptFormCode').value = '';
-    document.getElementById('deptFormStream').value = 'FYUGP';
-    document.getElementById('deptFormDesc').value = '';
-    document.getElementById('deptFormComingSoon').checked = false;
-    document.getElementById('deptFormActive').checked = true;
-    openModal('modalDepartment');
-}
-
-function openEditDepartmentModal(d) {
-    document.getElementById('deptModalTitle').textContent = 'Edit Department: ' + d.name;
-    document.getElementById('deptFormId').value = d.id || '';
-    document.getElementById('deptFormName').value = d.name || '';
-    document.getElementById('deptFormSlug').value = d.slug || '';
-    document.getElementById('deptFormSlug').readOnly = true;
-    document.getElementById('deptFormCode').value = d.code || '';
-    document.getElementById('deptFormStream').value = d.stream || (d.slug === 'msc-physics' ? '5year' : 'FYUGP');
-    document.getElementById('deptFormDesc').value = d.description || '';
-    document.getElementById('deptFormComingSoon').checked = !!d.is_coming_soon;
-    document.getElementById('deptFormActive').checked = d.is_active !== false;
-    openModal('modalDepartment');
-}
-
-async function submitDepartment(e) {
-    e.preventDefault();
-    const deptId = document.getElementById('deptFormId').value;
-    const csrfToken = getCsrf();
-    const data = {
-        csrf_token: csrfToken,
-        id: deptId ? parseInt(deptId) : null,
-        name: document.getElementById('deptFormName').value.trim(),
-        slug: document.getElementById('deptFormSlug').value.trim().toLowerCase(),
-        code: document.getElementById('deptFormCode').value.trim(),
-        stream: document.getElementById('deptFormStream').value,
-        description: document.getElementById('deptFormDesc').value.trim(),
-        is_coming_soon: document.getElementById('deptFormComingSoon').checked,
-        is_active: document.getElementById('deptFormActive').checked
-    };
-
-    try {
-        const res = await fetch('/admin/api/departments', {
-            method: 'POST',
-            headers: { 
-                'Content-Type': 'application/json',
-                'X-CSRFToken': csrfToken,
-                'X-CSRF-Token': csrfToken
-            },
-            body: JSON.stringify(data)
-        });
-        const result = await res.json().catch(() => ({}));
-        if (!res.ok) throw new Error(result.error || 'Failed to save department');
-
-        toast(result.message || 'Department saved successfully!');
-        closeModal('modalDepartment');
-        loadDepartments();
-        refreshDepartmentDropdowns();
-    } catch (err) {
-        alert(err.message);
-    }
-}
-
-function confirmDeleteDepartment(id, name) {
-    document.getElementById('deleteModalTitle').textContent = 'Delete Department';
-    document.getElementById('deleteModalBody').textContent = `Are you sure you want to delete department "${name}"? This cannot be undone.`;
-    document.getElementById('confirmDeleteBtn').onclick = async function() {
-        try {
-            const res = await fetch(`/admin/api/departments/${id}`, { 
-                method: 'DELETE',
-                headers: {
-                    'X-CSRFToken': getCsrf()
-                }
-            });
-            const result = await res.json().catch(() => ({}));
-            if (!res.ok) throw new Error(result.error || 'Delete failed');
-            toast(result.message || 'Department deleted');
-            closeModal('modalConfirmDelete');
-            loadDepartments();
-            refreshDepartmentDropdowns();
-        } catch (err) {
-            alert(err.message);
-        }
-    };
-    openModal('modalConfirmDelete');
-}
-
-async function refreshDepartmentDropdowns() {
-    try {
-        const res = await fetch('/admin/api/departments');
-        if (!res.ok) return;
-        const depts = await res.json();
-        const optionsHtml = depts.map(d => `<option value="${escHtml(d.name)}">${escHtml(d.name)}</option>`).join('');
-
-        const bulkDept = document.getElementById('bulkSubjectDept');
-        if (bulkDept) bulkDept.innerHTML = optionsHtml;
-
-        const editDept = document.getElementById('editSubjectDepartment');
-        if (editDept) editDept.innerHTML = optionsHtml;
-
-        const filterDept = document.getElementById('filterSubjectDept');
-        if (filterDept) {
-            const val = filterDept.value;
-            filterDept.innerHTML = '<option value="">All Departments</option>' + optionsHtml;
-            filterDept.value = val;
-        }
-    } catch (e) {}
-}
-
-// ===== SIDEBAR MOBILE =====
-function openSidebar() {
-    document.getElementById('sidebar').classList.add('open');
-    document.getElementById('sidebarOverlay').classList.add('open');
-}
-function closeSidebar() {
-    document.getElementById('sidebar').classList.remove('open');
-    document.getElementById('sidebarOverlay').classList.remove('open');
-}
-
-// ===== MODAL =====
-function openModal(id)  { document.getElementById(id).classList.add('open'); }
-function closeModal(id) { document.getElementById(id).classList.remove('open'); }
-document.querySelectorAll('.modal-overlay').forEach(overlay => {
-    overlay.addEventListener('click', e => { if (e.target === overlay) overlay.classList.remove('open'); });
-});
-
-// ===== TOAST =====
-function toast(msg, type = 'success', duration = 3800) {
-    const el = document.createElement('div');
-    el.className = 'toast ' + type;
-    let icon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20,6 9,17 4,12"/></svg>';
-    if (type === 'error') {
-        icon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>';
-    } else if (type === 'info') {
-        icon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" style="animation:spin 1s linear infinite;"><circle cx="12" cy="12" r="10" stroke-opacity="0.25"/><path d="M12 2a10 10 0 0 1 10 10"/></svg>';
-    }
-    el.innerHTML = `<span class="toast-icon">${icon}</span><span class="toast-msg">${escHtml(msg)}</span>`;
-    document.getElementById('toast-container').appendChild(el);
-    setTimeout(() => el.remove(), duration);
-}
-
-// ===== STATS =====
-async function loadStats() {
-    try {
-        const [statsRes, pendingRes] = await Promise.all([
-            fetch('/admin/api/stats'),
-            fetch('/admin/api/pending')
-        ]);
-        const d = await statsRes.json();
-        document.getElementById('stat-subjects').textContent = d.total_subjects ?? 0;
-        document.getElementById('stat-papers').textContent   = d.total_papers   ?? 0;
-        document.getElementById('stat-ai').textContent       = d.papers_with_ai ?? 0;
-        document.getElementById('stat-users').textContent    = d.total_users    ?? 0;
-        updateUsersBadge(d.total_users ?? 0);
-
-        if (pendingRes.ok) {
-            const pending = await pendingRes.json();
-            const count = Array.isArray(pending) ? pending.length : 0;
-            document.getElementById('stat-pending').textContent = count;
-            updatePendingBadge(count);
-        }
-    } catch (e) {
-        console.error(e);
-    }
-}
-
-function updatePendingBadge(count) {
-    const badge = document.getElementById('pendingNavBadge');
-    const cardBadge = document.getElementById('pendingCountBadge');
-    if (count > 0) {
-        badge.textContent = count;
-        badge.classList.add('visible');
-        if (cardBadge) { cardBadge.textContent = count + ' pending'; cardBadge.style.display = ''; }
-    } else {
-        badge.classList.remove('visible');
-        if (cardBadge) cardBadge.style.display = 'none';
-    }
-}
-
-function updateUsersBadge(count) {
-    const badge = document.getElementById('usersNavBadge');
-    const cardBadge = document.getElementById('usersCountBadge');
-    if (badge) {
-        badge.textContent = count;
-        if (count > 0) badge.classList.add('visible');
-        else badge.classList.remove('visible');
-    }
-    if (cardBadge) {
-        if (count > 0) {
-            cardBadge.textContent = count + ' registered';
-            cardBadge.style.display = '';
-        } else {
-            cardBadge.style.display = 'none';
-        }
-    }
-}
-
-// ===== SUBJECTS =====
-let _allSubjects = [];   // cached full list
-
-async function loadSubjects() {
-    const tbody = document.getElementById('subjectsTableBody');
-    tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:2rem;color:var(--text-secondary)">Loading…</td></tr>';
-    try {
-        const r = await fetch('/admin/api/subjects');
-        _allSubjects = await r.json();
-        applySubjectFilters();   // render with current filter state
-    } catch (e) {
-        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:var(--accent-red);padding:2rem">Failed to load subjects.</td></tr>';
-    }
-}
-
-function renderSubjectsTable(subjects) {
-    const tbody = document.getElementById('subjectsTableBody');
-    const badge = document.getElementById('subjectCountBadge');
-
-    // Update count badge
-    if (badge) {
-        badge.textContent = `${subjects.length} shown`;
-        badge.style.display = subjects.length !== _allSubjects.length ? '' : 'none';
-    }
-
-    if (!subjects.length) {
-        const hasFilter = document.getElementById('filterSubjectCourseType').value ||
-                          document.getElementById('filterSubjectDept').value ||
-                          document.getElementById('filterSubjectSem').value  ||
-                          document.getElementById('filterSubjectName').value.trim();
-        tbody.innerHTML = `<tr><td colspan="7"><div class="empty-state">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-            <h3>${hasFilter ? 'No subjects match your filters' : 'No subjects yet'}</h3>
-            <p>${hasFilter ? 'Try clearing the filters.' : 'Click "Add Subject" to get started.'}</p>
-        </div></td></tr>`;
-        return;
-    }
-
-    tbody.innerHTML = subjects.map(s => {
-        const ct = (s.course_type || 'CORE').toUpperCase();
-        let ctBadge = '<span class="badge badge-gray">CORE</span>';
-        if (ct === 'AEC') ctBadge = '<span class="badge" style="background:#EFF6FF;color:#1D4ED8;border:1px solid #BFDBFE;">AEC</span>';
-        else if (ct === 'MDC') ctBadge = '<span class="badge" style="background:#FAF5FF;color:#7E22CE;border:1px solid #E9D5FF;">MDC</span>';
-        else if (ct === 'VAC') ctBadge = '<span class="badge" style="background:#ECFDF5;color:#047857;border:1px solid #A7F3D0;">VAC</span>';
-
-        const deptDisplay = s.department === 'General'
-            ? '<span class="badge" style="background:#F3F4F6;color:#4B5563;">General / Common</span>'
-            : (s.department ? `<span class="badge badge-green">${escHtml(s.department)}</span>` : '<span class="badge badge-gray">—</span>');
-
-        return `
-        <tr>
-            <td style="color:var(--text-secondary)">${s.subject_id}</td>
-            <td style="font-weight:600">${escHtml(s.subject_name)}</td>
-            <td>${ctBadge}</td>
-            <td>${deptDisplay}</td>
-            <td>${s.semester ? `<span class="badge badge-blue">Sem ${s.semester}</span>` : '<span class="badge badge-gray">—</span>'}</td>
-            <td><span class="badge badge-purple">${s.paper_count ?? 0} papers</span></td>
-            <td>
-                <div class="td-actions">
-                    <button class="btn-icon edit" title="Edit" onclick="openEditSubjectModal(${s.subject_id},'${escAttr(s.subject_name)}',${s.semester || 'null'},'${escAttr(s.department || 'BCA')}','${escAttr(ct)}')">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
-                    </button>
-                    <button class="btn-icon delete" title="Delete" onclick="openDeleteSubjectModal(${s.subject_id},'${escAttr(s.subject_name)}')">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="3,6 5,6 21,6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
-                    </button>
-                </div>
-            </td>
-        </tr>`;
-    }).join('');
-}
-
-function applySubjectFilters() {
-    const ctFilter = document.getElementById('filterSubjectCourseType') ? document.getElementById('filterSubjectCourseType').value : '';
-    const dept    = document.getElementById('filterSubjectDept').value;
-    const sem     = document.getElementById('filterSubjectSem').value;
-    const nameQ   = document.getElementById('filterSubjectName').value.trim().toLowerCase();
-    const clearBtn = document.getElementById('clearSubjectFiltersBtn');
-
-    const isFiltered = ctFilter || dept || sem || nameQ;
-    if (clearBtn) clearBtn.style.display = isFiltered ? '' : 'none';
-
-    const filtered = _allSubjects.filter(s => {
-        if (ctFilter && (s.course_type || 'CORE').toUpperCase() !== ctFilter) return false;
-        if (dept && s.department !== dept) return false;
-        if (sem  && String(s.semester || '') !== sem) return false;
-        if (nameQ && !s.subject_name.toLowerCase().includes(nameQ)) return false;
-        return true;
-    });
-
-    renderSubjectsTable(filtered);
-}
-
-function clearSubjectFilters() {
-    if (document.getElementById('filterSubjectCourseType')) document.getElementById('filterSubjectCourseType').value = '';
-    document.getElementById('filterSubjectDept').value = '';
-    document.getElementById('filterSubjectSem').value  = '';
-    document.getElementById('filterSubjectName').value = '';
-    applySubjectFilters();
-}
-
-
-/* ── Bulk Add Subjects ── */
-let bulkRowCount = 0;
-
-function onBulkCourseTypeChange() {
-    const ct = document.getElementById('bulkSubjectCourseType').value;
-    const deptSel = document.getElementById('bulkSubjectDept');
-    const semSel = document.getElementById('bulkSubjectSem');
-
-    if (ct === 'AEC' || ct === 'MDC' || ct === 'VAC') {
-        deptSel.value = 'General';
-    } else if (deptSel.value === 'General') {
-        deptSel.value = 'BCA';
-    }
-
-    const curSem = semSel.value;
-    semSel.innerHTML = '<option value="">— Select semester —</option>';
-    let allowedSems = [1, 2, 3, 4, 5, 6, 7, 8];
-    if (ct === 'AEC' || ct === 'MDC') allowedSems = [1, 2];
-    else if (ct === 'VAC') allowedSems = [3, 4];
-
-    allowedSems.forEach(i => {
-        const opt = document.createElement('option');
-        opt.value = i;
-        opt.textContent = `Semester ${i}`;
-        if (String(curSem) === String(i)) opt.selected = true;
-        semSel.appendChild(opt);
-    });
-}
-
-function onBulkDeptChange() {
-    const dept = document.getElementById('bulkSubjectDept').value;
-    const ctSel = document.getElementById('bulkSubjectCourseType');
-    if (dept === 'General') {
-        if (ctSel.value === 'CORE') ctSel.value = 'AEC';
-    } else {
-        ctSel.value = 'CORE';
-    }
-    onBulkCourseTypeChange();
-}
-
-function openAddSubjectModal() {
-    document.getElementById('bulkSubjectRows').innerHTML = '';
-    document.getElementById('addSubjectAlert').innerHTML = '';
-    document.getElementById('addSubjectSubmitBtn').disabled = false;
-    document.getElementById('addSubjectSubmitBtn').textContent = 'Save All Subjects';
-    document.getElementById('bulkSubjectDept').value = 'BCA';
-    document.getElementById('bulkSubjectCourseType').value = 'CORE';
-    onBulkCourseTypeChange();
-    bulkRowCount = 0;
-    addBulkRow(); addBulkRow(); addBulkRow();
-    openModal('modalAddSubject');
-    setTimeout(() => {
-        const first = document.querySelector('#bulkSubjectRows .bulk-row-input');
-        if (first) first.focus();
-    }, 80);
-}
-
-function addBulkRow(prefill = '') {
-    bulkRowCount++;
-    const id = `bulkRow_${bulkRowCount}`;
-    const row = document.createElement('div');
-    row.id = id;
-    row.style.cssText = 'display:flex; align-items:center; gap:0.5rem;';
-    row.innerHTML = `
-        <span style="min-width:24px; text-align:right; font-size:0.78rem; color:#9CA3AF; font-weight:600;">${bulkRowCount}</span>
-        <input type="text" class="form-control bulk-row-input"
-               placeholder="Subject name e.g. Data Structures"
-               value="${prefill.replace(/"/g, '&quot;')}"
-               style="flex:1; font-size:0.9rem;"
-               onkeydown="handleBulkRowKey(event, '${id}')">
-        <button type="button" onclick="removeBulkRow('${id}')"
-                title="Remove"
-                style="flex-shrink:0; display:flex; align-items:center; justify-content:center;
-                       background:none; border:none; color:#9CA3AF; cursor:pointer;
-                       width:28px; height:28px; border-radius:6px;
-                       transition:color 0.15s, background 0.15s;"
-                onmouseover="this.style.color='#EF4444'; this.style.background='#FEF2F2';"
-                onmouseout="this.style.color='#9CA3AF'; this.style.background='none';">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
-            </svg>
-        </button>`;
-    document.getElementById('bulkSubjectRows').appendChild(row);
-    renumberBulkRows();
-    return row.querySelector('input');
-}
-
-function removeBulkRow(id) {
-    const el = document.getElementById(id);
-    if (el) el.remove();
-    renumberBulkRows();
-}
-
-function renumberBulkRows() {
-    document.querySelectorAll('#bulkSubjectRows > div').forEach((row, i) => {
-        const num = row.querySelector('span');
-        if (num) num.textContent = i + 1;
-    });
-}
-
-function handleBulkRowKey(e, currentId) {
-    if (e.key === 'Enter') {
-        e.preventDefault();
-        const inp = addBulkRow();
-        inp.focus();
-    }
-    if (e.key === 'Backspace' && e.target.value === '') {
-        e.preventDefault();
-        const rows = Array.from(document.querySelectorAll('#bulkSubjectRows > div'));
-        const idx = rows.findIndex(r => r.id === currentId);
-        removeBulkRow(currentId);
-        if (idx > 0) {
-            const prev = rows[idx - 1];
-            if (prev) {
-                const inp = prev.querySelector('input');
-                if (inp) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
-            }
-        }
-    }
-}
-
-async function submitBulkSubjects() {
-    const btn = document.getElementById('addSubjectSubmitBtn');
-    const alertEl = document.getElementById('addSubjectAlert');
-    alertEl.innerHTML = '';
-
-    const department = document.getElementById('bulkSubjectDept').value;
-    const course_type = document.getElementById('bulkSubjectCourseType').value;
-    const semester   = document.getElementById('bulkSubjectSem').value || null;
-    const names = Array.from(document.querySelectorAll('#bulkSubjectRows .bulk-row-input'))
-                       .map(i => i.value.trim()).filter(Boolean);
-
-    if (!names.length) {
-        alertEl.innerHTML = alertHtml('error', 'Enter at least one subject name.');
-        return;
-    }
-
-    if (!semester) {
-        alertEl.innerHTML = alertHtml('error', 'Please select a semester.');
-        return;
-    }
-
-    btn.disabled = true;
-    btn.textContent = `Saving ${names.length} subject${names.length > 1 ? 's' : ''}…`;
-
-    try {
-        const r = await fetch('/admin/api/subjects/bulk', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', 'X-CSRFToken': getCsrf() },
-            body: JSON.stringify({ subject_names: names, department, semester, course_type })
-        });
-        const data = await r.json();
-        if (!r.ok) throw new Error(data.error || 'Failed');
-
-        const results = data.results || [];
-        const ok   = results.filter(x => x.ok);
-        const fail = results.filter(x => !x.ok);
-
-        if (fail.length === 0) {
-            toast(`✅ ${ok.length} subject${ok.length > 1 ? 's' : ''} added successfully!`);
-            closeModal('modalAddSubject');
-            loadSubjects();
-        } else {
-            let html = `<div style="margin-bottom:0.5rem;">
-                <strong style="color:#059669;">✅ ${ok.length} saved</strong>
-                ${fail.length ? `&nbsp;·&nbsp;<strong style="color:#EF4444;">❌ ${fail.length} failed</strong>` : ''}
-            </div>`;
-            if (fail.length) {
-                html += `<div style="font-size:0.82rem; color:#6B7280;">Failed: ${fail.map(f => `<em>${f.subject_name}</em>`).join(', ')}</div>`;
-            }
-            alertEl.innerHTML = `<div style="background:#F0FDF4; border:1px solid #BBF7D0; border-radius:8px; padding:0.75rem 1rem; margin-bottom:1rem;">${html}</div>`;
-            loadSubjects();
-        }
-    } catch (err) {
-        alertEl.innerHTML = alertHtml('error', err.message);
-    }
-    btn.disabled = false;
-    btn.textContent = 'Save All Subjects';
-}
-
-
-function onEditCourseTypeChange() {
-    const ct = document.getElementById('editSubjectCourseType').value;
-    const deptSel = document.getElementById('editSubjectDepartment');
-    const semSel = document.getElementById('editSubjectSemester');
-
-    if (ct === 'AEC' || ct === 'MDC' || ct === 'VAC') {
-        deptSel.value = 'General';
-        deptSel.disabled = true;
-    } else {
-        deptSel.disabled = false;
-        if (deptSel.value === 'General') deptSel.value = 'BCA';
-    }
-
-    const curSem = semSel.value;
-    semSel.innerHTML = '<option value="">— Select semester —</option>';
-    let allowedSems = [1, 2, 3, 4, 5, 6, 7, 8];
-    if (ct === 'AEC' || ct === 'MDC') allowedSems = [1, 2];
-    else if (ct === 'VAC') allowedSems = [3, 4];
-
-    allowedSems.forEach(i => {
-        const opt = document.createElement('option');
-        opt.value = i;
-        opt.textContent = `Semester ${i}`;
-        if (String(curSem) === String(i)) opt.selected = true;
-        semSel.appendChild(opt);
-    });
-}
-
-function openEditSubjectModal(id, name, semester, department, course_type) {
-    document.getElementById('editSubjectId').value = id;
-    document.getElementById('editSubjectName').value = name;
-    document.getElementById('editSubjectCourseType').value = course_type || 'CORE';
-    document.getElementById('editSubjectDepartment').value = department || 'BCA';
-    onEditCourseTypeChange();
-    document.getElementById('editSubjectSemester').value = semester || '';
-    document.getElementById('editSubjectAlert').innerHTML = '';
-    openModal('modalEditSubject');
-}
-
-async function submitEditSubject(e) {
-    e.preventDefault();
-    const btn = document.getElementById('editSubjectSubmitBtn');
-    const data = Object.fromEntries(new FormData(e.target));
-    const id = data.subject_id;
-    if (!data.semester) data.semester = null; else data.semester = parseInt(data.semester);
-    delete data.subject_id;
-
-    // If disabled, FormData might omit it, so ensure department is set
-    if (!data.department || data.course_type !== 'CORE') {
-        data.department = (data.course_type === 'CORE') ? document.getElementById('editSubjectDepartment').value : 'General';
-    }
-
-    btn.disabled = true; btn.textContent = 'Updating…';
-    try {
-        const r = await fetch(`/admin/api/subjects/${id}`, {
-            method: 'PUT',
-            headers: {'Content-Type':'application/json','X-CSRFToken': getCsrf()},
-            body: JSON.stringify(data)
-        });
-        const result = await r.json();
-        if (!r.ok) throw new Error(result.error || 'Failed');
-        toast('Subject updated!');
-        closeModal('modalEditSubject');
-        loadSubjects();
-    } catch (err) {
-        document.getElementById('editSubjectAlert').innerHTML = alertHtml('error', err.message);
-    }
-    btn.disabled = false; btn.textContent = 'Update Subject';
-}
-
-function openDeleteSubjectModal(id, name) {
-    document.getElementById('deleteModalTitle').textContent = 'Delete Subject';
-    document.getElementById('deleteModalBody').textContent = `Delete "${name}"? This cannot be undone. Associated papers may be affected.`;
-    document.getElementById('confirmDeleteBtn').className = 'btn btn-danger';
-    document.getElementById('confirmDeleteBtn').textContent = 'Yes, Delete';
-    const btn = document.getElementById('confirmDeleteBtn');
-    btn.onclick = () => deleteSubject(id);
-    openModal('modalConfirmDelete');
-}
-
-async function deleteSubject(id) {
-    try {
-        const r = await fetch(`/admin/api/subjects/${id}`, {
-            method: 'DELETE',
-            headers: {'X-CSRFToken': getCsrf()}
-        });
-        if (!r.ok) { const d = await r.json(); throw new Error(d.error || 'Failed'); }
-        toast('Subject deleted.');
-        closeModal('modalConfirmDelete');
-        loadSubjects();
-    } catch (err) { toast(err.message, 'error'); }
-}
-
-// ===== PAPERS =====
-async function loadPapers() {
-    const tbody = document.getElementById('papersTableBody');
-    tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;padding:2rem;color:var(--text-secondary)">Loading…</td></tr>';
-    try {
-        const r = await fetch('/admin/api/papers');
-        const papers = await r.json();
-        if (!papers.length) {
-            tbody.innerHTML = `<tr><td colspan="8"><div class="empty-state"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14,2 14,8 20,8"/></svg><h3>No papers uploaded yet</h3><p>Go to Upload page to add papers.</p></div></td></tr>`;
-            return;
-        }
-        tbody.innerHTML = papers.map(p => `
-            <tr>
-                <td style="font-weight:600">${escHtml(p.subject_name || '—')}</td>
-                <td>${p.semester ? `<span class="badge badge-blue">Sem ${p.semester}</span>` : '—'}</td>
-                <td>${p.year || '—'}</td>
-                <td>${p.exam_type ? `<span class="badge badge-purple">${escHtml(p.exam_type)}</span>` : '—'}</td>
-                <td><span class="badge badge-gray" style="font-family:monospace;font-size:.8rem;">${escHtml(p.file_size_formatted || '—')}</span></td>
-                <td>${p.ai_analysis ? '<span class="badge badge-green">✓ Yes</span>' : '<span class="badge badge-gray">No</span>'}</td>
-                <td style="color:var(--text-secondary);font-size:.875rem">${formatIST(p.upload_date, false)}</td>
-                <td>
-                    <div class="td-actions">
-                        ${p.file_url ? `<a href="${escAttr(p.file_url)}" target="_blank" class="btn-icon" title="View PDF" style="color:var(--primary-blue)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15,3 21,3 21,9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>` : ''}
-                        <button class="btn-icon delete" title="Delete" onclick="openDeletePaperModal(${p.paper_id},'${escAttr(p.subject_name || 'this paper')}')">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="3,6 5,6 21,6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
-                        </button>
-                    </div>
-                </td>
-            </tr>`).join('');
-    } catch (e) {
-        tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;color:var(--accent-red);padding:2rem">Failed to load papers.</td></tr>';
-    }
-}
-
-function openDeletePaperModal(id, subject) {
-    document.getElementById('deleteModalTitle').textContent = 'Delete Paper';
-    document.getElementById('deleteModalBody').textContent = `Delete the paper for "${subject}"? This also removes the Supabase file.`;
-    document.getElementById('confirmDeleteBtn').className = 'btn btn-danger';
-    document.getElementById('confirmDeleteBtn').textContent = 'Yes, Delete';
-    const btn = document.getElementById('confirmDeleteBtn');
-    btn.onclick = () => deletePaper(id);
-    openModal('modalConfirmDelete');
-}
-
-async function deletePaper(id) {
-    try {
-        const r = await fetch(`/admin/api/papers/${id}`, {
-            method: 'DELETE',
-            headers: {'X-CSRFToken': getCsrf()}
-        });
-        if (!r.ok) { const d = await r.json(); throw new Error(d.error || 'Failed'); }
-        toast('Paper deleted.');
-        closeModal('modalConfirmDelete');
-        loadPapers();
-    } catch (err) { toast(err.message, 'error'); }
-}
-
-function detectExamType(filename) {
-    if (!filename) return '';
-    const fn = filename.toLowerCase();
-    if (fn.includes('ca-1') || fn.includes('ca1') || fn.includes('ca_1')) return 'CA-1';
-    if (fn.includes('ca-2') || fn.includes('ca2') || fn.includes('ca_2')) return 'CA-2';
-    if (fn.includes('ca-3') || fn.includes('ca3') || fn.includes('ca_3')) return 'CA-3';
-    if (fn.includes('sem-final') || fn.includes('sem_final') || fn.includes('-sem') || fn.includes('_sem')) return 'SEM-Final';
-    if (fn.includes('sea-i') || fn.includes('sea_i') || fn.includes('sea1') || fn.includes('sea-1')) return 'SEA I';
-    if (fn.includes('sea-ii') || fn.includes('sea_ii') || fn.includes('sea2') || fn.includes('sea-2')) return 'SEA II';
-    if (fn.includes('isa')) return 'ISA';
-    return '';
-}
-
-// ===== PENDING REVIEWS =====
-let _currentPendingMap = new Map();
-let _activeApprovalSet = new Set();
-
-async function loadPending() {
-    const tbody = document.getElementById('pendingTableBody');
-    tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;padding:2rem;color:var(--text-secondary)">Loading…</td></tr>';
-    try {
-        const r = await fetch('/admin/api/pending');
-        if (!r.ok) throw new Error('Failed to load');
-        const items = await r.json();
-
-        _currentPendingMap.clear();
-        items.forEach(item => _currentPendingMap.set(item.id, item));
-
-        updatePendingBadge(items.length);
-
-        if (!items.length) {
-            tbody.innerHTML = `<tr><td colspan="8"><div class="empty-state">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22,4 12,14.01 9,11.01"/></svg>
-                <h3>All caught up!</h3>
-                <p>No pending submissions to review right now.</p>
-            </div></td></tr>`;
-            return;
-        }
-
-        tbody.innerHTML = items.map(item => {
-            const submittedAt = formatIST(item.submitted_at, true);
-            const previewBtn = item.preview_url
-                ? `<a href="${escAttr(item.preview_url)}" target="_blank" class="btn-icon" title="Preview PDF" style="color:var(--primary-blue)">
-                       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
-                   </a>`
-                : '';
-            const uploaderHtml = item.uploader_name
-                ? `<div class="pending-meta" style="color:var(--text-primary);font-weight:500;display:flex;align-items:center;gap:0.35rem;margin-top:0.25rem;">
-                       <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="color:var(--primary-blue);flex-shrink:0"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-                       <span>${escHtml(item.uploader_name)}</span>
-                       ${item.uploader_email ? `<span style="color:var(--text-secondary);font-size:0.75rem;font-weight:400;">(${escHtml(item.uploader_email)})</span>` : ''}
-                   </div>`
-                : `<div class="pending-meta">By: ${escHtml(item.submitted_by_ip || 'Anonymous')}</div>`;
-
-            let actionsHtml = '';
-            if (item.status === 'processing') {
-                actionsHtml = `<span class="badge badge-purple" style="font-size:0.75rem;padding:0.35rem 0.65rem;display:inline-flex;align-items:center;gap:0.35rem;">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" style="width:12px;height:12px;animation:spin 1s linear infinite;"><circle cx="12" cy="12" r="10" stroke-opacity="0.25"/><path d="M12 2a10 10 0 0 1 10 10"/></svg>
-                    Processing…
-                </span>`;
-                // Auto attach poller if item is processing on page load
-                pollApprovalStatus(item.id, item.file_name);
-            } else {
-                actionsHtml = `
-                    ${previewBtn}
-                    <button class="btn-icon approve" title="Approve & Publish"
-                        onclick="openApproveModal(${item.id}, '${escAttr(item.file_name || '')}', '${escAttr(item.exam_type || '')}')">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20,6 9,17 4,12"/></svg>
-                    </button>
-                    <button class="btn-icon delete" title="Reject & Delete"
-                        onclick="openRejectModal(${item.id}, '${escAttr(item.file_name || '')}')">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-                    </button>
-                `;
-            }
-
-            return `<tr data-pending-id="${item.id}">
-                <td>
-                    <div class="pending-file">${escHtml(item.file_name || '—')}</div>
-                    ${uploaderHtml}
-                </td>
-                <td style="font-weight:600">${escHtml(item.subject_name || '—')}</td>
-                <td>${item.semester ? `<span class="badge badge-blue">Sem ${item.semester}</span>` : '—'}</td>
-                <td>${item.year || '—'}</td>
-                <td>${item.exam_type ? `<span class="badge badge-purple">${escHtml(item.exam_type)}</span>` : (detectExamType(item.file_name) ? `<span class="badge badge-purple" style="opacity:0.8" title="Inferred from filename">${escHtml(detectExamType(item.file_name))} <span style="font-size:.65rem;opacity:.75">auto</span></span>` : '<span class="badge badge-gray">—</span>')}</td>
-                <td><span class="badge badge-gray" style="font-family:monospace;font-size:.8rem;">${escHtml(item.formatted_file_size || '—')}</span></td>
-                <td style="color:var(--text-secondary);font-size:.875rem">${submittedAt}</td>
-                <td>
-                    <div class="td-actions">
-                        ${actionsHtml}
-                    </div>
-                </td>
-            </tr>`;
-        }).join('');
-    } catch (e) {
-        tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;color:var(--accent-red);padding:2rem">Failed to load pending submissions.</td></tr>';
-    }
-}
-
-function openApproveModal(id, filename, currentExamType) {
-    document.getElementById('approveModalBody').textContent =
-        `Approve "${filename || 'this paper'}"? It will be published to the portal in the background.`;
-    const examSelect = document.getElementById('approveExamType');
-    if (examSelect) {
-        const detected = currentExamType || detectExamType(filename);
-        examSelect.value = detected || '';
-    }
-    document.getElementById('confirmApproveBtn').onclick = () => approvePending(id);
-    openModal('modalConfirmApprove');
-}
-
-async function approvePending(id) {
-    const examSelect = document.getElementById('approveExamType');
-    const selectedExam = examSelect ? examSelect.value.trim() : '';
-    const pendingItem = _currentPendingMap.get(id);
-    const fileName = pendingItem ? pendingItem.file_name : 'Paper';
-
-    // Immediately close modal so the admin is never kept waiting
-    closeModal('modalConfirmApprove');
-
-    // Show instant background processing toast
-    toast(`Approval started in background for "${fileName}"…`, 'info', 3500);
-
-    // Optimistically update the table row to show spinner badge
-    const row = document.querySelector(`tr[data-pending-id="${id}"]`);
-    if (row) {
-        const tdActions = row.querySelector('.td-actions');
-        if (tdActions) {
-            tdActions.innerHTML = `<span class="badge badge-purple" style="font-size:0.75rem;padding:0.35rem 0.65rem;display:inline-flex;align-items:center;gap:0.35rem;">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" style="width:12px;height:12px;animation:spin 1s linear infinite;"><circle cx="12" cy="12" r="10" stroke-opacity="0.25"/><path d="M12 2a10 10 0 0 1 10 10"/></svg>
-                Processing…
-            </span>`;
-        }
-    }
-
-    try {
-        const r = await fetch(`/admin/api/pending/${id}/approve`, {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-                'X-CSRFToken': getCsrf()
-            },
-            body: JSON.stringify({ exam_type: selectedExam })
-        });
-        const d = await r.json();
-        if (!r.ok) throw new Error(d.error || 'Failed to trigger approval');
-
-        pollApprovalStatus(id, d.file_name || fileName);
-    } catch (err) {
-        toast(err.message, 'error', 5000);
-        loadPending();
-    }
-}
-
-function pollApprovalStatus(id, initialFileName) {
-    if (_activeApprovalSet.has(id)) return;
-    _activeApprovalSet.add(id);
-
-    let attempts = 0;
-    const maxAttempts = 60; // 60 * 1.5s = 90s max polling duration
-    const interval = setInterval(async () => {
-        attempts++;
-        try {
-            const res = await fetch(`/admin/api/pending/${id}/status`);
-            if (!res.ok) {
-                if (attempts >= maxAttempts) {
-                    clearInterval(interval);
-                    _activeApprovalSet.delete(id);
-                }
-                return;
-            }
-            const data = await res.json();
-            const currentName = data.file_name || initialFileName || 'Paper';
-
-            if (data.status === 'completed' || data.status === 'approved') {
-                clearInterval(interval);
-                _activeApprovalSet.delete(id);
-
-                toast(`✅ "${currentName}" approved and published successfully!`, 'success', 5000);
-
-                loadPending();
-                if (typeof loadPapers === 'function') loadPapers();
-                if (typeof loadStats === 'function') loadStats();
-            } else if (data.status === 'failed') {
-                clearInterval(interval);
-                _activeApprovalSet.delete(id);
-                toast(`❌ Approval failed for "${currentName}": ${data.error || 'Unknown error'}`, 'error', 6500);
-                loadPending();
-            } else if (attempts >= maxAttempts) {
-                clearInterval(interval);
-                _activeApprovalSet.delete(id);
-                toast(`Approval for "${currentName}" is taking longer than expected. Please check again shortly.`, 'info', 4000);
-                loadPending();
-            }
-        } catch (e) {
-            if (attempts >= maxAttempts) {
-                clearInterval(interval);
-                _activeApprovalSet.delete(id);
-            }
-        }
-    }, 1500);
-}
-
-function openRejectModal(id, filename) {
-    document.getElementById('deleteModalTitle').textContent = 'Reject Submission';
-    document.getElementById('deleteModalBody').textContent =
-        `Reject "${filename || 'this submission'}"? The file will be permanently deleted from staging storage.`;
-    document.getElementById('confirmDeleteBtn').className = 'btn btn-danger';
-    document.getElementById('confirmDeleteBtn').textContent = 'Yes, Reject';
-    const btn = document.getElementById('confirmDeleteBtn');
-    btn.onclick = () => rejectPending(id);
-    openModal('modalConfirmDelete');
-}
-
-async function rejectPending(id) {
-    try {
-        const r = await fetch(`/admin/api/pending/${id}/reject`, {
-            method: 'POST',
-            headers: {'X-CSRFToken': getCsrf()}
-        });
-        const d = await r.json();
-        if (!r.ok) throw new Error(d.error || 'Reject failed');
-        toast('Submission rejected and deleted.');
-        closeModal('modalConfirmDelete');
-        loadPending();
-    } catch (err) {
-        toast(err.message, 'error');
-    }
-}
-// ===== USERS MANAGEMENT =====
-let _allUsers = [];
-
-async function loadUsers() {
-    const tbody = document.getElementById('usersTableBody');
-    if (!tbody) return;
-    tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;padding:2rem;color:var(--text-secondary)">Loading users…</td></tr>';
-    try {
-        const r = await fetch('/admin/api/users');
-        if (!r.ok) throw new Error('Failed to load users');
-        _allUsers = await r.json();
-
-        updateUsersBadge(_allUsers.length);
-        filterUsersList();
-    } catch (err) {
-        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:var(--accent-red);padding:2rem">Failed to load registered users.</td></tr>';
-    }
-}
-
-function filterUsersList() {
-    const q = (document.getElementById('usersSearchInput')?.value || '').toLowerCase().trim();
-    const roleFilter = document.getElementById('usersRoleFilter')?.value || '';
-
-    const filtered = _allUsers.filter(u => {
-        const nameMatch = (u.name || '').toLowerCase().includes(q) ||
-                          (u.email || '').toLowerCase().includes(q) ||
-                          (u.username || '').toLowerCase().includes(q) ||
-                          String(u.user_id).includes(q);
-        const roleMatch = !roleFilter || u.role === roleFilter;
-        return nameMatch && roleMatch;
-    });
-
-    renderUsers(filtered);
-}
-
-function renderUsers(users) {
-    const tbody = document.getElementById('usersTableBody');
-    if (!tbody) return;
-
-    if (!users.length) {
-        tbody.innerHTML = `<tr><td colspan="6"><div class="empty-state">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-            <h3>No users found</h3>
-            <p>Try adjusting your search query or role filter.</p>
-        </div></td></tr>`;
-        return;
-    }
-
-    tbody.innerHTML = users.map(u => {
-        const initial = (u.name || u.email || 'U')[0].toUpperCase();
-        const lastLoginStr = formatIST(u.last_login, true);
-        const roleBadge = u.role === 'admin'
-            ? '<span class="badge badge-purple">Admin</span>'
-            : '<span class="badge badge-blue">Student</span>';
-        const papersCount = parseInt(u.approved_papers_count, 10) || 0;
-        const countBadge = papersCount > 0
-            ? `<span class="badge badge-green" style="font-weight:700;font-size:0.8125rem;">${papersCount} paper${papersCount === 1 ? '' : 's'}</span>`
-            : `<span style="color:var(--text-secondary);font-size:0.85rem;">0</span>`;
-
-        return `<tr>
-            <td>
-                <div style="display:flex;align-items:center;gap:0.75rem;">
-                    <div style="width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg, var(--primary-blue), var(--primary-purple));color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:0.8125rem;flex-shrink:0;">
-                        ${initial}
-                    </div>
-                    <div>
-                        <div style="font-weight:600;color:var(--text-primary);">${escHtml(u.name)}</div>
-                        ${u.username ? `<div style="font-size:0.75rem;color:var(--text-secondary);">@${escHtml(u.username)}</div>` : ''}
-                    </div>
-                </div>
-            </td>
-            <td>
-                <a href="mailto:${escAttr(u.email)}" style="color:var(--primary-blue);text-decoration:none;font-weight:500;">
-                    ${escHtml(u.email || '—')}
-                </a>
-            </td>
-            <td>${roleBadge}</td>
-            <td>${countBadge}</td>
-            <td style="color:var(--text-secondary);font-size:.875rem">${lastLoginStr}</td>
-            <td><code style="font-size:.8125rem;background:var(--bg-secondary);padding:.2rem .45rem;border-radius:4px;color:var(--text-secondary);">#${u.user_id}</code></td>
-        </tr>`;
-    }).join('');
-}
-
-// ===== HELPERS =====
-function formatIST(dateStr, includeTime = true) {
-    if (!dateStr) return '—';
-    let s = String(dateStr).trim();
-    // If no timezone offset (Z, +HH:MM, -HH:MM) is present at the end of the string, treat as UTC and append 'Z'
-    if (!/(?:Z|[+-]\d{2}(?::?\d{2})?)$/i.test(s)) {
-        if (!s.includes('T')) s = s.replace(' ', 'T');
-        s = s + 'Z';
-    }
-    const d = new Date(s);
-    if (isNaN(d.getTime())) return String(dateStr);
-    const options = { timeZone: 'Asia/Kolkata', day: 'numeric', month: 'short', year: 'numeric' };
-    if (includeTime) { options.hour = 'numeric'; options.minute = '2-digit'; options.hour12 = true; }
-    return d.toLocaleString('en-IN', options);
-}
-
-function escHtml(s) {
-    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-}
-function escAttr(s) { return String(s).replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
-
-function alertHtml(type, msg) {
-    const icon = type === 'success'
-        ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20,6 9,17 4,12"/></svg>'
-        : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>';
-    return `<div class="alert alert-${type}">${icon} ${escHtml(msg)}</div>`;
-}
-
-function getCsrf() {
-    const meta = document.querySelector('meta[name="csrf-token"]');
-    if (meta && meta.content) return meta.content;
-    const input = document.querySelector('input[name="csrf_token"]');
-    if (input && input.value) return input.value;
-    return '';
-}
-
-// ===== INIT =====
-// Handle nav link clicks — intercept anchor hash links
-document.querySelectorAll('.nav-link[data-section]').forEach(link => {
-    link.addEventListener('click', e => {
-        e.preventDefault();
-        showSection(link.dataset.section);
-    });
-});
-
-// Handle dashboard quick-links
-const quickBtn = document.getElementById('quickAddSubjectBtn');
-if (quickBtn) {
-    quickBtn.addEventListener('click', e => {
-        e.preventDefault();
-        showSection('subjects');
-        setTimeout(() => {
-            const btn = document.getElementById('addSubjectBtn');
-            if (btn) btn.click();
-        }, 80);
-    });
-}
-
-// On browser back/forward, update visible section
-window.addEventListener('popstate', () => {
-    const hash = location.hash.replace('#', '') || 'dashboard';
-    showSection(hash);
-});
-
-// On page load (or refresh), show the section from the URL hash
-(function initSection() {
-    const hash = location.hash.replace('#', '') || 'dashboard';
-    showSection(hash);
-})();
-</script>
+<script src="{{ url_for('static', filename='js/admin.js') }}?v={{ asset_v }}"></script>
+<script src="{{ url_for('static', filename='js/custom_select.js') }}?v={{ asset_v }}"></script>
+{% include 'partials/_logout_modal.html' %}
 </body>
 </html>

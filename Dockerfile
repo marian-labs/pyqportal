@@ -12,7 +12,7 @@ ENV PYTHONUNBUFFERED=1 \
 # Set working directory
 WORKDIR /app
 
-# Install system dependencies (needed for native modules like psycopg2, fitz/pymupdf, Pillow)
+# Install system dependencies (needed for native modules like psycopg2, Pillow)
 RUN apt-get update && apt-get install -y --no-install-recommends \
     gcc \
     libpq-dev \
@@ -33,7 +33,7 @@ EXPOSE ${PORT}
 
 # Health check to monitor internal container process health
 HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
-    CMD curl -f http://127.0.0.1:${PORT}/ || exit 1
+    CMD curl -f http://127.0.0.1:${PORT}/health || exit 1
 
-# Run application with Gunicorn
-CMD ["sh", "-c", "gunicorn --bind 0.0.0.0:${PORT} --workers 2 --threads 4 --timeout 120 app:app"]
+# Run application with Gunicorn (1 worker x 12 gthread threads shares in-process cache & rate-limiter consistently)
+CMD ["sh", "-c", "gunicorn --bind 0.0.0.0:${PORT} --workers 1 --threads 12 --timeout 120 app:app"]

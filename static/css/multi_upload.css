@@ -1,0 +1,615 @@
+/* =====================================================================
+   multi_upload.css — Scoped Multi-Paper Batch Upload UI & Progress Views
+   ===================================================================== */
+
+.mp-cards-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+}
+
+.mp-paper-card {
+    position: relative;
+    background: #fcfdff;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 1.25rem;
+    transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    box-sizing: border-box;
+    min-width: 0;
+}
+
+.mp-paper-card.is-ready {
+    border-color: #cbd5e1;
+    background: #ffffff;
+}
+
+.mp-paper-card.is-uploading {
+    border-color: #6366f1;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.12);
+    background: #ffffff;
+}
+
+.mp-paper-card.is-uploaded {
+    border-color: #86efac;
+    background: #f0fdf4;
+}
+
+.mp-paper-card.is-failed {
+    border-color: #fca5a5;
+    background: #fef2f2;
+}
+
+.mp-paper-card.is-locked .mp-card-fields {
+    pointer-events: none;
+    opacity: 0.72;
+}
+
+.mp-paper-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    padding-bottom: 0.8rem;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.mp-paper-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    min-width: 0;
+    flex-wrap: wrap;
+}
+
+.mp-paper-badge-num {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #0f172a;
+    letter-spacing: -0.01em;
+}
+
+.mp-status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    color: #475569;
+    line-height: 1.25;
+}
+
+.mp-status-pill.status-ready {
+    border-color: #bfdbfe;
+    background: #eff6ff;
+    color: #1d4ed8;
+}
+
+.mp-status-pill.status-uploading {
+    border-color: #c7d2fe;
+    background: #eef2ff;
+    color: #4338ca;
+}
+
+.mp-status-pill.status-uploaded {
+    border-color: #86efac;
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.mp-status-pill.status-failed {
+    border-color: #fecaca;
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.mp-card-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    flex-shrink: 0;
+}
+
+.mp-action-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.32rem;
+    padding: 0.34rem 0.68rem;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #334155;
+    font-size: 0.75rem;
+    font-weight: 600;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    cursor: pointer;
+    transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.mp-action-btn:hover:not(:disabled) {
+    border-color: #94a3b8;
+    background: #f8fafc;
+    color: #0f172a;
+}
+
+.mp-action-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.mp-action-btn.is-danger:hover:not(:disabled) {
+    border-color: #fca5a5;
+    background: #fef2f2;
+    color: #dc2626;
+}
+
+.mp-inherited-bar {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem;
+    padding: 0.5rem 0.78rem;
+    margin-bottom: 0.9rem;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #334155;
+}
+
+.mp-inherited-bar.is-visible {
+    display: flex;
+}
+
+.mp-inherited-text {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.42rem;
+    min-width: 0;
+}
+
+.mp-inherited-text svg {
+    flex-shrink: 0;
+    color: #4f46e5;
+}
+
+.mp-inline-alert {
+    display: none;
+    align-items: flex-start;
+    gap: 0.55rem;
+    padding: 0.72rem 0.9rem;
+    border-radius: 10px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    line-height: 1.45;
+    margin-top: 0.85rem;
+}
+
+.mp-inline-alert svg {
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+    margin-top: 0.1rem;
+}
+
+.mp-inline-alert.is-visible {
+    display: flex;
+}
+
+.mp-inline-alert.is-error {
+    background: rgba(239, 68, 68, 0.08);
+    border: 1px solid rgba(239, 68, 68, 0.28);
+    color: #b91c1c;
+}
+
+.mp-inline-alert.is-warning {
+    background: #fffbeb;
+    border: 1px solid #fcd34d;
+    color: #92400e;
+}
+
+.mp-inline-alert.is-success {
+    background: #ecfdf5;
+    border: 1px solid #86efac;
+    color: #166534;
+}
+
+.mp-add-bar {
+    margin-top: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+}
+
+.mp-add-paper-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.78rem 1rem;
+    border-radius: 12px;
+    border: 1.5px dashed #cbd5e1;
+    background: #f8fafc;
+    color: #1e293b;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.875rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.mp-add-paper-btn:hover:not(:disabled) {
+    border-color: #4f46e5;
+    background: #eef2ff;
+    color: #4338ca;
+}
+
+.mp-add-paper-btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    background: #f1f5f9;
+}
+
+.mp-add-hint {
+    font-size: 0.76rem;
+    color: #64748b;
+    text-align: center;
+}
+
+.mp-batch-progress {
+    display: none;
+    flex-direction: column;
+    gap: 0.55rem;
+    padding: 0.9rem 1rem;
+    margin: 1rem 0 0;
+    border-radius: 12px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+}
+
+.mp-batch-progress.is-visible {
+    display: flex;
+}
+
+.mp-batch-progress-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #1e293b;
+}
+
+.mp-batch-track {
+    width: 100%;
+    height: 7px;
+    border-radius: 999px;
+    background: #e2e8f0;
+    overflow: hidden;
+}
+
+.mp-batch-fill {
+    width: 0%;
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #3b82f6, #6366f1);
+    transition: width 0.25s ease;
+}
+
+.mp-uploaded-summary {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.75rem 0.9rem;
+    border-radius: 10px;
+    background: #ffffff;
+    border: 1px solid #bbf7d0;
+    margin-top: 0.75rem;
+}
+
+.mp-paper-card.is-uploaded .mp-uploaded-summary {
+    display: flex;
+}
+
+.mp-uploaded-summary-info {
+    min-width: 0;
+}
+
+.mp-uploaded-summary-title {
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: #14532d;
+    word-break: break-word;
+}
+
+.mp-uploaded-summary-meta {
+    font-size: 0.76rem;
+    color: #15803d;
+    margin-top: 0.15rem;
+}
+
+/* Batch Success View */
+.mp-success-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    text-align: left;
+    max-width: 520px;
+    margin: 0 auto 1.5rem;
+}
+
+.mp-success-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    padding: 0.72rem 0.9rem;
+    border-radius: 10px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+}
+
+.mp-success-item svg {
+    flex-shrink: 0;
+    color: #16a34a;
+    margin-top: 0.12rem;
+}
+
+.mp-success-item-title {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.mp-success-item-meta {
+    font-size: 0.76rem;
+    color: #64748b;
+    margin-top: 0.12rem;
+    word-break: break-word;
+}
+
+/* Admin dropzone file icon sizing & visual alignment inside .mp-paper-card */
+.upload-page .mp-paper-card .file-upload-area {
+    padding: 1.5rem 1.15rem;
+}
+
+.upload-page .mp-paper-card .file-selected {
+    display: none;
+}
+
+.upload-page .mp-paper-card .file-upload-area.has-file .file-upload-content {
+    display: none;
+}
+
+.upload-page .mp-paper-card .file-upload-area.has-file .file-selected {
+    display: flex;
+}
+
+.upload-page .mp-paper-card .file-info {
+    min-width: 0;
+    overflow: hidden;
+}
+
+.mp-paper-card [data-role="dz-filename"] {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 100%;
+}
+
+/* Shared clean confirm dialog when doc_scanner.js is not loaded (e.g. /upload) */
+.mp-confirm-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 100000;
+    background: rgba(15, 23, 42, 0.58);
+    backdrop-filter: blur(4px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.mp-confirm-overlay.is-open {
+    opacity: 1;
+}
+
+.mp-confirm-card {
+    width: 100%;
+    max-width: 390px;
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 1.5rem 1.35rem 1.25rem;
+    box-shadow: 0 24px 48px -12px rgba(15, 23, 42, 0.28);
+    border: 1px solid #e2e8f0;
+    text-align: center;
+    transform: translateY(8px) scale(0.97);
+    transition: transform 0.22s ease;
+}
+
+.mp-confirm-overlay.is-open .mp-confirm-card {
+    transform: translateY(0) scale(1);
+}
+
+.mp-confirm-title {
+    margin: 0 0 0.45rem;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.mp-confirm-msg {
+    margin: 0 0 1.25rem;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    color: #475569;
+}
+
+.mp-confirm-actions {
+    display: flex;
+    gap: 0.65rem;
+}
+
+.mp-confirm-stay,
+.mp-confirm-discard {
+    flex: 1;
+    padding: 0.65rem 0.9rem;
+    border-radius: 10px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.mp-confirm-stay {
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #334155;
+}
+
+.mp-confirm-discard {
+    border: none;
+    background: #dc2626;
+    color: #ffffff;
+}
+
+.mp-confirm-card.is-primary .mp-confirm-discard {
+    background: #4f46e5;
+}
+
+@media (max-width: 640px) {
+    .mp-paper-card {
+        padding: 0.95rem;
+        border-radius: 14px;
+    }
+
+    .mp-paper-header {
+        gap: 0.5rem;
+        margin-bottom: 0.85rem;
+        padding-bottom: 0.65rem;
+    }
+
+    .mp-action-btn {
+        padding: 0.3rem 0.55rem;
+        font-size: 0.72rem;
+    }
+}
+
+/* Loading spinner inside primary upload buttons (admin & student) */
+.mp-spinner {
+    width: 17px;
+    height: 17px;
+    border: 2.5px solid rgba(255, 255, 255, 0.35);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: mpspin 0.7s linear infinite;
+    display: none;
+    flex-shrink: 0;
+}
+
+.loading .mp-spinner {
+    display: inline-block;
+}
+
+.upload-page .btn-primary.loading > svg {
+    display: none;
+}
+
+@keyframes mpspin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Shared completion summary card (reused on /upload & /user-upload) */
+.mp-success-card {
+    text-align: center;
+    padding: 2.25rem 1.35rem;
+}
+
+.mp-check-ring {
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #dcfce7, #d1fae5);
+    border: 2px solid #86efac;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #15803d;
+    margin-bottom: 1.2rem;
+}
+
+.mp-success-card h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.38rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 0 0 0.55rem;
+}
+
+.mp-success-card > p {
+    color: #64748b;
+    font-size: 0.92rem;
+    line-height: 1.6;
+    max-width: 440px;
+    margin: 0 auto 1.45rem;
+}
+
+.mp-action-row {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.mp-btn-outline {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.62rem 1.25rem;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 10px;
+    color: #334155;
+    background: #ffffff;
+    text-decoration: none;
+    font-size: 0.875rem;
+    font-weight: 600;
+    transition: border-color 0.2s, background 0.2s;
+}
+
+.mp-btn-outline:hover {
+    border-color: #6366f1;
+    background: rgba(99, 102, 241, 0.05);
+    color: #4f46e5;
+}
+
+.mp-btn-filled {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.62rem 1.25rem;
+    background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+    border-radius: 10px;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+

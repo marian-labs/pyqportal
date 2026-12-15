@@ -22,5 +22,20 @@ Thumbs.db
 
 # Logs & Screenshots
 *.log
+*.tmp
+*.bak
+*.sql
+*.dump
+*.zip
+*.tar.gz
 screenshots/
 cache/
+storage/
+migration_output/
+backups/
+
+# Testing & Tooling
+.pytest_cache/
+.coverage
+htmlcov/
+node_modules/
